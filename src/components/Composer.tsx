@@ -39,7 +39,7 @@ export function Composer({ disabled, error, onSubmit }: ComposerProps) {
       <textarea
         id="chat-input"
         className="composer-input"
-        placeholder="例如：帮我写一个适合演示的人岗匹配 Agent 开场白"
+        placeholder="例如：帮我找一个 5 年以上 Java 后端工程师，做过支付或订单系统，本科及以上，base 深圳。"
         value={value}
         rows={4}
         onChange={(event) => setValue(event.target.value)}

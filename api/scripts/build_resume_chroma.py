@@ -1,26 +1,14 @@
 import argparse
-import hashlib
-import math
+import os
 import sqlite3
+import sys
 from pathlib import Path
 
+from dotenv import load_dotenv
 
-def hash_embedding(text: str, dimensions: int = 384) -> list[float]:
-    vector = [0.0] * dimensions
-    normalized = text.lower()
-    tokens = [token for token in normalized.replace("\n", " ").split(" ") if token]
-    if not tokens:
-        tokens = [normalized[:128] or "empty"]
-
-    for token in tokens:
-        digest = hashlib.blake2b(token.encode("utf-8", errors="ignore"), digest_size=16).digest()
-        bucket = int.from_bytes(digest[:4], "big") % dimensions
-        sign = -1.0 if digest[4] % 2 else 1.0
-        vector[bucket] += sign
-
-    norm = math.sqrt(sum(value * value for value in vector)) or 1.0
-    return [value / norm for value in vector]
-
+REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT))
+from api.agent_core import embed_texts, embedding_config
 
 def load_chunks(conn: sqlite3.Connection) -> list[sqlite3.Row]:
     conn.row_factory = sqlite3.Row
@@ -56,7 +44,12 @@ def main() -> None:
             "missing_chromadb: run `pip install -r api/requirements.txt` first"
         ) from error
 
-    repo_root = Path(__file__).resolve().parents[2]
+    repo_root = REPO_ROOT
+    load_dotenv(repo_root / "api" / ".env")
+    provider = embedding_config()
+    if not provider:
+        raise SystemExit("missing_siliconflow_api_key: set SILICONFLOW_API_KEY in api/.env")
+    _, _, embedding_model = provider
     db_path = (repo_root / args.db).resolve()
     chroma_dir = (repo_root / args.chroma_dir).resolve()
     chroma_dir.mkdir(parents=True, exist_ok=True)
@@ -78,12 +71,16 @@ def main() -> None:
 
     collection = client.get_or_create_collection(
         name=args.collection,
-        metadata={"hnsw:space": "cosine", "embedding": "local_hash_v1"},
+        metadata={
+            "hnsw:space": "cosine",
+            "embedding_provider": "siliconflow",
+            "embedding_model": embedding_model,
+            "index_version": os.getenv("RAG_INDEX_VERSION", "rag_v2"),
+        },
     )
 
     ids: list[str] = []
     documents: list[str] = []
-    embeddings: list[list[float]] = []
     metadatas: list[dict[str, str | int]] = []
     inserted = 0
 
@@ -91,23 +88,22 @@ def main() -> None:
         nonlocal inserted
         if not ids:
             return
+        batch_embeddings = embed_texts(list(documents))
         collection.upsert(
             ids=list(ids),
             documents=list(documents),
-            embeddings=list(embeddings),
+            embeddings=batch_embeddings,
             metadatas=list(metadatas),
         )
         inserted += len(ids)
         ids.clear()
         documents.clear()
-        embeddings.clear()
         metadatas.clear()
 
     for row in chunks:
         content = str(row["content"])
         ids.append(f"chunk-{int(row['chunk_id'])}")
         documents.append(content)
-        embeddings.append(hash_embedding(content))
         metadatas.append(
             {
                 "chunk_id": int(row["chunk_id"]),

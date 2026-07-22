@@ -1,0 +1,113 @@
+version: 1
+name: hr-demo-planner-generator-evaluator
+description: >
+  适用于本仓库的三角色协作工作流。Planner 先产出分步计划，
+  Generator 按当前步骤执行，Evaluator 按计划验收，不通过则回流修复。
+
+agents:
+  planner:
+    prompt_file: .trae/agents/planner.md
+    role: planning
+  generator:
+    prompt_file: .trae/agents/generator.md
+    role: execution
+    aliases:
+      - generater
+  evaluator:
+    prompt_file: .trae/agents/evaluator.md
+    role: review
+
+shared_contract: docs/agent_workflow_contract.md
+
+inputs:
+  task_request:
+    description: 用户原始需求
+  project_context:
+    description: 当前项目代码、文档和既有产物
+
+state:
+  task_plan: null
+  current_step_id: null
+  last_generator_output: null
+  last_evaluator_output: null
+  iteration_count: 0
+  max_iteration_per_step: 5
+
+entrypoint: planner
+
+nodes:
+  planner:
+    agent: planner
+    output: task_plan
+    next: prepare_first_step
+
+  prepare_first_step:
+    type: state_transition
+    actions:
+      - set_current_step_from_plan: first_pending_step
+      - reset_iteration_count: true
+    next: generator
+
+  generator:
+    agent: generator
+    input:
+      plan: task_plan
+      step_id: current_step_id
+      evaluator_feedback: last_evaluator_output
+    output: last_generator_output
+    next: evaluator
+
+  evaluator:
+    agent: evaluator
+    input:
+      plan: task_plan
+      step_id: current_step_id
+      generator_output: last_generator_output
+    output: last_evaluator_output
+    next: decide
+
+  decide:
+    type: branch
+    branches:
+      - when: "last_evaluator_output.result == 'fail' and iteration_count < max_iteration_per_step"
+        actions:
+          - increment_iteration_count: true
+        next: generator
+      - when: "last_evaluator_output.result == 'fail' and iteration_count >= max_iteration_per_step"
+        next: blocked
+      - when: "last_evaluator_output.result == 'pass' and has_next_pending_step(task_plan, current_step_id)"
+        actions:
+          - mark_step_passed: current_step_id
+          - set_current_step_from_plan: next_pending_step
+          - reset_iteration_count: true
+        next: generator
+      - when: "last_evaluator_output.result == 'pass'"
+        actions:
+          - mark_step_passed: current_step_id
+        next: end
+
+  blocked:
+    type: terminal
+    status: blocked
+    message: 当前步骤在最大回流次数内未通过，需要人工调整计划或放宽约束
+
+  end:
+    type: terminal
+    status: completed
+    message: 所有规划步骤均通过 Evaluator 验收
+
+execution_policy:
+  step_granularity: minimal_verifiable_step
+  require_contract_alignment: true
+  require_evaluator_gate: true
+  allow_generator_skip_step: false
+  allow_evaluator_edit_code: false
+
+project_default_sequence:
+  - 需求理解 Tool
+  - 简历检索 Tool
+  - 评分与推荐 Tool
+  - 后端 Agent 接口
+  - 前端结果展示
+  - 追问与回退逻辑
+  - 稳定性与演示文档

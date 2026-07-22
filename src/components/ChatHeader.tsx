@@ -15,7 +15,7 @@ export function ChatHeader({ onReset, disabled }: ChatHeaderProps) {
         </div>
         <h1>HR 人岗匹配 Agent 对话界面</h1>
         <p>
-          当前版本只保留最基础的聊天能力，用于验证前端交互与模型接口是否跑通。
+          当前版本已接入本地简历检索、候选人推荐、理由顾虑与证据片段展示，可直接用于演示人岗匹配闭环。
         </p>
       </div>
 
@@ -23,7 +23,8 @@ export function ChatHeader({ onReset, disabled }: ChatHeaderProps) {
         <div className="status-card">
           <Bot size={18} />
           <div>
-            <strong>Kimi 已接入</strong>
+            <strong>RAG 检索已接入</strong>
+            <span>支持 Top3 推荐、证据片段与追问</span>
           </div>
         </div>
 

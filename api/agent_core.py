@@ -1,19 +1,22 @@
 from __future__ import annotations
 
-import hashlib
 import json
-import math
 import re
 import sqlite3
+import os
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
+
+from dotenv import load_dotenv
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DB = REPO_ROOT / "data" / "store" / "resumes.sqlite3"
 DEFAULT_CHROMA = REPO_ROOT / "data" / "store" / "chroma"
 COLLECTION_NAME = "resume_chunks"
+
+load_dotenv(REPO_ROOT / "api" / ".env")
 
 
 SKILL_ALIASES: dict[str, list[str]] = {
@@ -43,23 +46,136 @@ class AgentResult:
     debug: dict[str, Any]
 
 
-def hash_embedding(text: str, dimensions: int = 384) -> list[float]:
-    vector = [0.0] * dimensions
-    tokens = [token for token in text.lower().replace("\n", " ").split(" ") if token]
-    if not tokens:
-        tokens = [text[:128] or "empty"]
-    for token in tokens:
-        digest = hashlib.blake2b(token.encode("utf-8", errors="ignore"), digest_size=16).digest()
-        bucket = int.from_bytes(digest[:4], "big") % dimensions
-        vector[bucket] += -1.0 if digest[4] % 2 else 1.0
-    norm = math.sqrt(sum(value * value for value in vector)) or 1.0
-    return [value / norm for value in vector]
+@dataclass(frozen=True)
+class RagConfig:
+    vector_top_k: int = 30
+    fts_top_k: int = 30
+    reranker_top_k: int = 20
+    candidate_top_k: int = 3
+    min_score: float = 45.0
+    max_evidence_per_candidate: int = 3
+
+    @classmethod
+    def from_env(cls) -> "RagConfig":
+        def integer(name: str, default: int) -> int:
+            try:
+                return max(1, int(os.getenv(name, str(default))))
+            except ValueError:
+                return default
+
+        try:
+            minimum = float(os.getenv("RAG_MIN_SCORE", "45"))
+        except ValueError:
+            minimum = 45.0
+        return cls(
+            vector_top_k=integer("RAG_VECTOR_TOP_K", 30),
+            fts_top_k=integer("RAG_FTS_TOP_K", 30),
+            reranker_top_k=integer("RAG_RERANK_TOP_K", 20),
+            candidate_top_k=integer("RAG_CANDIDATE_TOP_K", 3),
+            min_score=minimum,
+        )
+
+
+def embedding_config() -> tuple[str, str, str] | None:
+    api_key = os.getenv("SILICONFLOW_API_KEY", "").strip()
+    if not api_key:
+        return None
+    return (
+        api_key,
+        os.getenv("SILICONFLOW_BASE_URL", "https://api.siliconflow.cn/v1").rstrip("/"),
+        os.getenv("SILICONFLOW_EMBEDDING_MODEL", "BAAI/bge-m3").strip(),
+    )
+
+
+def reranker_config() -> tuple[str, str, str] | None:
+    api_key = os.getenv("SILICONFLOW_API_KEY", "").strip()
+    if not api_key:
+        return None
+    return (
+        api_key,
+        os.getenv("SILICONFLOW_BASE_URL", "https://api.siliconflow.cn/v1").rstrip("/"),
+        os.getenv("SILICONFLOW_RERANK_MODEL", "BAAI/bge-reranker-v2-m3").strip(),
+    )
+
+
+def embed_texts(texts: list[str]) -> list[list[float]]:
+    """Use SiliconFlow's OpenAI-compatible embedding endpoint for dense retrieval."""
+    config = embedding_config()
+    if not config:
+        raise RuntimeError("embedding_api_not_configured")
+    import httpx
+
+    api_key, base_url, model = config
+    response = httpx.post(
+        f"{base_url}/embeddings",
+        json={"model": model, "input": texts},
+        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+        timeout=float(os.getenv("SILICONFLOW_EMBEDDING_TIMEOUT", "30")),
+    )
+    response.raise_for_status()
+    data = response.json().get("data", [])
+    vectors = [item.get("embedding") for item in sorted(data, key=lambda item: item.get("index", 0))]
+    if len(vectors) != len(texts) or any(not isinstance(vector, list) for vector in vectors):
+        raise RuntimeError("embedding_api_invalid_response")
+    return vectors
 
 
 def connect_db(db_path: Path = DEFAULT_DB) -> sqlite3.Connection:
     conn = sqlite3.connect(str(db_path))
     conn.row_factory = sqlite3.Row
     return conn
+
+
+def rerank_documents(query: str, documents: list[str], top_n: int) -> dict[str, Any]:
+    configured = reranker_config()
+    if not configured:
+        return {"status": "unconfigured", "results": []}
+    if not documents:
+        return {"status": "empty_documents", "results": []}
+
+    import httpx
+
+    api_key, base_url, model = configured
+    payload = {
+        "model": model,
+        "query": query,
+        "documents": documents,
+        "top_n": min(top_n, len(documents)),
+        "return_documents": False,
+    }
+
+    try:
+        response = httpx.post(
+            f"{base_url}/rerank",
+            json=payload,
+            headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+            timeout=float(os.getenv("SILICONFLOW_RERANK_TIMEOUT", "30")),
+        )
+        response.raise_for_status()
+    except Exception as error:
+        return {"status": f"request_failed:{error}", "results": []}
+
+    data = response.json()
+    raw_results = data if isinstance(data, list) else data.get("results") or data.get("data") or []
+    results: list[dict[str, Any]] = []
+    for item in raw_results:
+        if not isinstance(item, dict):
+            continue
+        index = item.get("index")
+        if index is None:
+            continue
+        try:
+            results.append(
+                {
+                    "index": int(index),
+                    "score": float(item.get("relevance_score", item.get("score", 0.0))),
+                }
+            )
+        except Exception:
+            continue
+    if not results:
+        return {"status": "invalid_response", "results": []}
+    return {"status": "ok", "results": results}
 
 
 def normalize_messages(messages: list[dict[str, str]]) -> list[dict[str, str]]:
@@ -231,33 +347,70 @@ def load_resume_context(conn: sqlite3.Connection, resume_ids: list[int]) -> list
     return result
 
 
-def search_by_chroma(requirement: dict[str, Any], top_k: int = 30) -> list[int]:
+def build_rerank_document(context: dict[str, Any]) -> str:
+    profile = context.get("profile") or {}
+    header = [
+        f"name={display_name(context)}",
+        f"education={candidate_education(context) or '未知'}",
+    ]
+    years = candidate_years(context)
+    if years is not None:
+        header.append(f"years={years:g}")
+    skills = profile.get("skills") or []
+    if skills:
+        header.append("skills=" + "、".join(str(item) for item in skills[:8]))
+    evidence = context.get("evidence") or []
+    evidence_text = "\n\n".join(str(item.get("content", ""))[:500] for item in evidence[:3] if item.get("content"))
+    if not evidence_text:
+        evidence_text = str(context.get("text", ""))[:1200]
+    return "\n".join(header) + "\n\n" + evidence_text
+
+
+def search_by_chroma(requirement: dict[str, Any], top_k: int = 30) -> dict[str, Any]:
+    hits: list[dict[str, Any]] = []
+    status = "ok"
     try:
         import chromadb
     except Exception:
-        return []
+        return {"hits": hits, "status": "dependency_unavailable"}
     if not DEFAULT_CHROMA.exists():
-        return []
+        return {"hits": hits, "status": "index_unavailable"}
     try:
         collection = chromadb.PersistentClient(path=str(DEFAULT_CHROMA)).get_collection(COLLECTION_NAME)
+        configured = embedding_config()
+        metadata = collection.metadata or {}
+        if metadata.get("embedding_provider") != "siliconflow":
+            return {"hits": hits, "status": "index_incompatible"}
+        if configured and metadata.get("embedding_model") != configured[2]:
+            return {"hits": hits, "status": "index_model_mismatch"}
+        query_vector = embed_texts([requirement.get("query_text") or requirement.get("raw") or ""])[0]
         result = collection.query(
-            query_embeddings=[hash_embedding(requirement.get("query_text") or requirement.get("raw") or "")],
+            query_embeddings=[query_vector],
             n_results=top_k,
-            include=["metadatas"],
+            include=["metadatas", "documents", "distances"],
         )
-    except Exception:
-        return []
-    seen: set[int] = set()
-    ids: list[int] = []
-    for metadata in result.get("metadatas", [[]])[0]:
+    except Exception as error:
+        return {"hits": hits, "status": str(error) or "query_failed"}
+    metadatas = result.get("metadatas", [[]])[0] or []
+    documents = result.get("documents", [[]])[0] or []
+    distances = result.get("distances", [[]])[0] or []
+    for rank, metadata in enumerate(metadatas, start=1):
         rid = int(metadata.get("resume_id", 0))
-        if rid and rid not in seen:
-            seen.add(rid)
-            ids.append(rid)
-    return ids
+        if not rid:
+            continue
+        distance = float(distances[rank - 1]) if rank - 1 < len(distances) else 1.0
+        hits.append({
+            "resume_id": rid,
+            "chunk_id": int(metadata.get("chunk_id", 0)),
+            "content": documents[rank - 1] if rank - 1 < len(documents) else "",
+            "rank": rank,
+            "score": max(0.0, 1.0 - distance),
+            "source": "chroma",
+        })
+    return {"hits": hits, "status": status}
 
 
-def search_by_fts(conn: sqlite3.Connection, requirement: dict[str, Any], top_k: int = 30) -> list[int]:
+def search_by_fts(conn: sqlite3.Connection, requirement: dict[str, Any], top_k: int = 30) -> dict[str, Any]:
     terms = requirement.get("skills") or requirement.get("must_have") or [requirement.get("role") or ""]
     query = " OR ".join(str(term) for term in terms if term)
     if not query:
@@ -265,7 +418,7 @@ def search_by_fts(conn: sqlite3.Connection, requirement: dict[str, Any], top_k: 
     try:
         rows = conn.execute(
             """
-            SELECT resume_id, bm25(resume_chunks_fts) AS score
+            SELECT chunk_id, resume_id, content, bm25(resume_chunks_fts) AS score
             FROM resume_chunks_fts
             WHERE resume_chunks_fts MATCH ?
             ORDER BY score
@@ -274,29 +427,94 @@ def search_by_fts(conn: sqlite3.Connection, requirement: dict[str, Any], top_k: 
             (query,),
         ).fetchall()
     except sqlite3.OperationalError:
-        rows = conn.execute("SELECT id AS resume_id FROM resumes ORDER BY id LIMIT ?", (top_k,)).fetchall()
-    seen: set[int] = set()
-    ids: list[int] = []
-    for row in rows:
-        rid = int(row["resume_id"])
-        if rid not in seen:
-            seen.add(rid)
-            ids.append(rid)
-        if len(ids) >= top_k:
-            break
-    return ids
+        return {"hits": [], "status": "query_failed"}
+    hits = []
+    for rank, row in enumerate(rows[:top_k], start=1):
+        hits.append({
+            "resume_id": int(row["resume_id"]),
+            "chunk_id": int(row["chunk_id"]),
+            "content": str(row["content"]),
+            "rank": rank,
+            "score": 1.0 / rank,
+            "bm25": float(row["score"]),
+            "source": "fts",
+        })
+    return {"hits": hits, "status": "ok"}
 
 
-def search_candidates(conn: sqlite3.Connection, requirement: dict[str, Any], top_k: int = 30) -> list[dict[str, Any]]:
-    ids = search_by_chroma(requirement, top_k=top_k)
-    source = "chroma"
-    if not ids:
-        ids = search_by_fts(conn, requirement, top_k=top_k)
-        source = "fts"
-    contexts = load_resume_context(conn, ids)
-    for context in contexts:
-        context["retrieval_source"] = source
-    return contexts
+def search_candidates(
+    conn: sqlite3.Connection, requirement: dict[str, Any], config: RagConfig | None = None
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    config = config or RagConfig.from_env()
+    vector = search_by_chroma(requirement, top_k=config.vector_top_k)
+    fts = search_by_fts(conn, requirement, top_k=config.fts_top_k)
+    merged: dict[int, dict[str, Any]] = {}
+    for channel in (vector, fts):
+        for hit in channel["hits"]:
+            key = (int(hit["resume_id"]), int(hit.get("chunk_id", 0)))
+            item = merged.setdefault(key, {**hit, "rrf": 0.0, "sources": []})
+            item["rrf"] += 1.0 / (60 + int(hit["rank"]))
+            item["sources"] = sorted(set(item["sources"] + [hit["source"]]))
+            if hit.get("content") and len(hit["content"]) > len(item.get("content", "")):
+                item["content"] = hit["content"]
+    by_resume: dict[int, list[dict[str, Any]]] = {}
+    for hit in merged.values():
+        by_resume.setdefault(int(hit["resume_id"]), []).append(hit)
+    ranked_ids = sorted(by_resume, key=lambda rid: max(h["rrf"] for h in by_resume[rid]), reverse=True)
+    contexts = load_resume_context(conn, ranked_ids[: config.vector_top_k + config.fts_top_k])
+    for retrieval_rank, context in enumerate(contexts, start=1):
+        evidence = sorted(by_resume.get(context["resume_id"], []), key=lambda h: h["rrf"], reverse=True)
+        context["evidence"] = evidence[: config.max_evidence_per_candidate]
+        context["retrieval_source"] = "+".join(sorted({s for h in evidence for s in h["sources"]}))
+        context["rrf_score"] = round(max((h["rrf"] for h in evidence), default=0.0), 6)
+        context["retrieval_score"] = round(context["rrf_score"] * 100, 2)
+        context["retrieval_rank"] = retrieval_rank
+        context["reranker_rank"] = None
+        context["reranker_score"] = None
+
+    rerank_status = "skipped"
+    rerank_documents_input = [build_rerank_document(item) for item in contexts[: config.reranker_top_k]]
+    rerank_result = rerank_documents(
+        query=requirement.get("query_text") or requirement.get("raw", ""),
+        documents=rerank_documents_input,
+        top_n=config.reranker_top_k,
+    )
+    rerank_status = rerank_result["status"]
+    if rerank_status == "ok":
+        ranked_contexts = contexts[: config.reranker_top_k]
+        reranked_items: list[dict[str, Any]] = []
+        for item in rerank_result["results"]:
+            idx = int(item["index"])
+            if 0 <= idx < len(ranked_contexts):
+                context = ranked_contexts[idx]
+                context["reranker_score"] = float(item["score"])
+                reranked_items.append(context)
+        reranked_items.sort(key=lambda item: float(item.get("reranker_score") or 0.0), reverse=True)
+        for rank, context in enumerate(reranked_items, start=1):
+            context["reranker_rank"] = rank
+            context["retrieval_score"] = round(max(0.0, min(100.0, float(context["reranker_score"]) * 100)), 2)
+        untouched = [item for item in contexts if item not in reranked_items]
+        contexts = reranked_items + untouched
+
+    diagnostics = {
+        "query": requirement.get("query_text") or requirement.get("raw", ""),
+        "channels": {"chroma": vector["status"], "fts": fts["status"]},
+        "channel_hits": {"chroma": len(vector["hits"]), "fts": len(fts["hits"])},
+        "merged_chunks": len(merged),
+        "candidate_count": len(contexts),
+        "evidence_degraded": any(not item.get("evidence") for item in contexts),
+        "embedding": {
+            "provider": "siliconflow" if embedding_config() else "unconfigured",
+            "model": embedding_config()[2] if embedding_config() else "",
+        },
+        "reranker": {
+            "status": rerank_status,
+            "provider": "siliconflow" if reranker_config() else "unconfigured",
+            "model": reranker_config()[2] if reranker_config() else "",
+            "input_candidates": min(len(rerank_documents_input), len(contexts)),
+        },
+    }
+    return contexts, diagnostics
 
 
 def text_has_any(text: str, needles: list[str]) -> bool:
@@ -343,9 +561,10 @@ def display_name(context: dict[str, Any]) -> str:
 def score_candidate(context: dict[str, Any], requirement: dict[str, Any], relaxed: bool = False) -> dict[str, Any]:
     text = context["text"]
     profile = context["profile"]
-    score = 35.0
+    business_score = 35.0
     reasons: list[str] = []
     concerns: list[str] = []
+    hard_filter_reasons: list[str] = []
 
     skills = requirement.get("skills") or []
     hit_skills = []
@@ -354,7 +573,7 @@ def score_candidate(context: dict[str, Any], requirement: dict[str, Any], relaxe
         if text_has_any(text, aliases) or skill in profile.get("skills", []):
             hit_skills.append(skill)
     if hit_skills:
-        score += min(30, len(hit_skills) * 10)
+        business_score += min(30, len(hit_skills) * 10)
         reasons.append("技能命中：" + "、".join(hit_skills))
     elif skills:
         concerns.append("核心技能在简历中不够明确：" + "、".join(skills))
@@ -362,7 +581,7 @@ def score_candidate(context: dict[str, Any], requirement: dict[str, Any], relaxe
     must_have = requirement.get("must_have") or []
     hit_must = [item for item in must_have if text_has_any(text, SKILL_ALIASES.get(item, [item]))]
     if hit_must:
-        score += min(20, len(hit_must) * 8)
+        business_score += min(20, len(hit_must) * 8)
         reasons.append("关键经历匹配：" + "、".join(hit_must))
     elif must_have:
         concerns.append("必须项证据不足：" + "、".join(must_have[:3]))
@@ -371,10 +590,10 @@ def score_candidate(context: dict[str, Any], requirement: dict[str, Any], relaxe
     years = candidate_years(context)
     if years_min and years is not None:
         if years >= float(years_min):
-            score += 10
+            business_score += 10
             reasons.append(f"年限约 {years:g} 年，满足 {years_min} 年以上要求")
         elif not relaxed:
-            score -= 12
+            business_score -= 12
             concerns.append(f"年限约 {years:g} 年，低于 {years_min} 年要求")
     elif years_min:
         concerns.append("简历年限信息不清晰")
@@ -382,14 +601,14 @@ def score_candidate(context: dict[str, Any], requirement: dict[str, Any], relaxe
     required_edu = requirement.get("education") or ""
     edu = candidate_education(context)
     if required_edu and EDU_RANK.get(edu, 0) >= EDU_RANK.get(required_edu, 0):
-        score += 8
+        business_score += 8
         reasons.append(f"学历为{edu}，满足{required_edu}要求")
     elif required_edu and not relaxed:
         concerns.append(f"学历要求为{required_edu}，候选人学历识别为{edu or '未知'}")
 
     location = requirement.get("location") or ""
     if location and location in text:
-        score += 6
+        business_score += 6
         reasons.append(f"简历中出现{location}相关信息")
     elif location and not relaxed:
         concerns.append(f"地点未明确匹配{location}")
@@ -401,12 +620,22 @@ def score_candidate(context: dict[str, Any], requirement: dict[str, Any], relaxe
     if not concerns:
         concerns.append("薪资、到岗时间或近期意向未在离线画像中确认")
 
-    score = max(0, min(100, round(score)))
+    completeness_bonus = 0.0
+    if years is not None:
+        completeness_bonus += 2
+    if edu:
+        completeness_bonus += 2
+    if profile.get("skills"):
+        completeness_bonus += 2
+    match_score = max(0, min(100, round(business_score + completeness_bonus)))
+    retrieval_score = float(context.get("retrieval_score", 0.0))
     return {
         "resume_id": context["resume_id"],
         "file_name": context["file_name"],
         "file_path": context["file_path"],
-        "score": score,
+        "score": match_score,
+        "match_score": match_score,
+        "business_score": match_score,
         "reasons": reasons[:3],
         "concerns": concerns[:2],
         "profile": {
@@ -415,6 +644,27 @@ def score_candidate(context: dict[str, Any], requirement: dict[str, Any], relaxe
             "years_total": years,
             "skills": profile.get("skills", [])[:8],
         },
+        "evidence": [
+            {
+                "chunk_id": hit.get("chunk_id"),
+                "content": str(hit.get("content", ""))[:800],
+                "sources": hit.get("sources", [hit.get("source")]),
+                "retrieval_score": round(float(hit.get("rrf", hit.get("score", 0.0))), 6),
+            }
+            for hit in context.get("evidence", [])
+        ],
+        "retrieval_source": context.get("retrieval_source", ""),
+        "retrieval_score": round(retrieval_score, 2),
+        "retrieval_rank": context.get("retrieval_rank"),
+        "reranker_rank": context.get("reranker_rank"),
+        "reranker_score": context.get("reranker_score"),
+        "match_dimensions": {
+            "skill_hits": hit_skills,
+            "must_have_hits": hit_must,
+            "education": edu,
+            "years_total": years,
+        },
+        "filter_metadata": {"hard_filter_reasons": hard_filter_reasons},
     }
 
 
@@ -428,12 +678,39 @@ def relax_requirement(requirement: dict[str, Any]) -> dict[str, Any]:
     return relaxed
 
 
-def format_recommendations(requirement: dict[str, Any], recommendations: list[dict[str, Any]], relaxed: bool) -> str:
-    if not recommendations:
-        return "没有找到足够匹配的候选人。建议放宽核心技能、年限或地点条件后再试。"
-    lines = []
+def build_retrieval_notices(retrieval_debug: dict[str, Any], relaxed: bool) -> list[str]:
+    notices: list[str] = []
+    channels = retrieval_debug.get("channels", {})
+    chroma_status = str(channels.get("chroma", ""))
+    fts_status = str(channels.get("fts", ""))
+    reranker = retrieval_debug.get("reranker", {})
+    reranker_status = str(reranker.get("status", ""))
+
     if relaxed:
-        lines.append("按原条件候选不足，我已放宽地点/学历/年限后重新检索。")
+        notices.append("按原条件候选不足，我已放宽地点、学历和部分年限要求后重新检索。")
+    if chroma_status and chroma_status != "ok":
+        if fts_status == "ok":
+            notices.append(f"当前语义向量通道不可用（{chroma_status}），已回退到 FTS 关键词召回。")
+        else:
+            notices.append(f"当前语义向量通道不可用（{chroma_status}）。")
+    if fts_status and fts_status != "ok":
+        notices.append(f"当前 FTS 关键词召回异常（{fts_status}）。")
+    if reranker_status and reranker_status != "ok":
+        notices.append(f"当前未执行云端精排（{reranker_status}），候选顺序按召回融合结果展示。")
+    return notices
+
+
+def format_recommendations(
+    requirement: dict[str, Any],
+    recommendations: list[dict[str, Any]],
+    relaxed: bool,
+    retrieval_debug: dict[str, Any],
+) -> str:
+    notices = build_retrieval_notices(retrieval_debug, relaxed=relaxed)
+    if not recommendations:
+        lines = notices + ["没有找到足够匹配的候选人。建议放宽核心技能、年限、学历或地点条件后再试。"]
+        return "\n".join(lines)
+    lines = notices.copy()
     lines.append("Top3 推荐如下：")
     for index, item in enumerate(recommendations[:3], start=1):
         profile = item["profile"]
@@ -505,6 +782,22 @@ def format_group_follow_up(recommendations: list[dict[str, Any]], question: str)
     return "\n".join(lines)
 
 
+def format_non_group_follow_up(
+    question: str,
+    requirement: dict[str, Any],
+    recommendations: list[dict[str, Any]],
+) -> str | None:
+    if not recommendations:
+        return None
+    if "还有" in question or "类似" in question:
+        return "可以继续扩大候选池。建议放宽地点、学历或年限后重新检索，我也可以按你指定的技能重新排序。"
+    if "放宽" in question:
+        return "可以，我已经支持放宽地点、学历和年限来补足候选人。你可以直接输入：放宽到全国、取消硕士要求、年限改为 3 年以上。"
+    if "只看" in question:
+        return "可以，你直接补一句限制条件即可，例如：只看 React、只看深圳、只看做过支付系统的人。"
+    return None
+
+
 def run_agent(
     messages: list[dict[str, str]],
     requirement_override: dict[str, Any] | None = None,
@@ -526,6 +819,19 @@ def run_agent(
             recommendations=scored[:3],
             debug={"branch": "group_follow_up", "candidate_count": len(scored)},
         )
+    if previous_ids and is_follow_up(current_text):
+        conn = connect_db()
+        contexts = load_resume_context(conn, previous_ids)
+        scored = [score_candidate(context, requirement) for context in contexts]
+        scored.sort(key=lambda item: item["score"], reverse=True)
+        follow_up_reply = format_non_group_follow_up(current_text, requirement, scored[:3])
+        if follow_up_reply:
+            return AgentResult(
+                reply=follow_up_reply,
+                requirement=requirement,
+                recommendations=scored[:3],
+                debug={"branch": "follow_up_hint", "candidate_count": len(scored)},
+            )
 
     missing = missing_core_fields(requirement)
     if missing:
@@ -533,20 +839,27 @@ def run_agent(
         return AgentResult(reply=reply, requirement=requirement, recommendations=[], debug={"branch": "ask_clarify"})
 
     conn = connect_db()
-    contexts = search_candidates(conn, requirement, top_k=30)
+    config = RagConfig.from_env()
+    contexts, retrieval_debug = search_candidates(conn, requirement, config=config)
     scored = [score_candidate(context, requirement) for context in contexts]
     scored.sort(key=lambda item: item["score"], reverse=True)
-    top = [item for item in scored if item["score"] >= 45][:3]
+    top = [item for item in scored if item["score"] >= config.min_score][: config.candidate_top_k]
     relaxed = False
     if len(top) < 3:
         relaxed_requirement = relax_requirement(requirement)
-        contexts = search_candidates(conn, relaxed_requirement, top_k=40)
+        contexts, relaxed_retrieval_debug = search_candidates(conn, relaxed_requirement, config=config)
         scored = [score_candidate(context, relaxed_requirement, relaxed=True) for context in contexts]
         scored.sort(key=lambda item: item["score"], reverse=True)
-        top = scored[:3]
+        top = scored[: config.candidate_top_k]
         relaxed = True
 
-    reply = format_recommendations(requirement, top, relaxed=relaxed)
+    effective_retrieval_debug = relaxed_retrieval_debug if relaxed else retrieval_debug
+    reply = format_recommendations(
+        requirement,
+        top,
+        relaxed=relaxed,
+        retrieval_debug=effective_retrieval_debug,
+    )
     return AgentResult(
         reply=reply,
         requirement=requirement,
@@ -555,6 +868,8 @@ def run_agent(
             "branch": "recommend",
             "relaxed": relaxed,
             "candidate_count": len(scored),
+            "retrieval": effective_retrieval_debug,
+            "retrieval_status": "ok" if top else "no_evidence",
             "effective_requirement": relaxed_requirement if relaxed else requirement,
         },
     )

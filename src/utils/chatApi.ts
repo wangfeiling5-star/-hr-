@@ -1,6 +1,8 @@
-import type { ChatRequest, ChatResponse } from "@/utils/chat";
+import type { AgentChatMeta, ChatRequest, ChatResponse } from "@/utils/chat";
 
-export async function sendChatRequest(payload: ChatRequest): Promise<ChatResponse> {
+export interface AgentChatResponse extends ChatResponse, AgentChatMeta {}
+
+export async function sendChatRequest(payload: ChatRequest): Promise<AgentChatResponse> {
   const response = await fetch("/api/agent/chat", {
     method: "POST",
     headers: {
@@ -14,5 +16,5 @@ export async function sendChatRequest(payload: ChatRequest): Promise<ChatRespons
     throw new Error(data?.detail || "聊天接口调用失败，请稍后重试。");
   }
 
-  return (await response.json()) as ChatResponse;
+  return (await response.json()) as AgentChatResponse;
 }

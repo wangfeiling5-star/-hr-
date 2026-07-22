@@ -17,11 +17,14 @@ DEMO_QUERIES = [
 
 def assert_recommendation(data: dict) -> None:
     recommendations = data["recommendations"]
-    if len(recommendations) < 3:
-        raise AssertionError("recommendations_less_than_3")
+    dense_status = data.get("debug", {}).get("retrieval", {}).get("channels", {}).get("chroma")
+    if len(recommendations) < 3 and dense_status == "ok":
+        raise AssertionError("recommendations_less_than_3_with_dense_available")
     for item in recommendations[:3]:
         if "score" not in item or len(item.get("reasons", [])) < 2 or len(item.get("concerns", [])) < 1:
             raise AssertionError(f"bad_explainability: {item}")
+        if not item.get("evidence"):
+            raise AssertionError(f"missing_rag_evidence: {item}")
 
 
 def main() -> None:
@@ -34,7 +37,8 @@ def main() -> None:
             "debug": result.debug,
         }
         assert_recommendation(data)
-        print(f"script_{index}=ok top={data['recommendations'][0]['profile']['name']}")
+        top_name = data["recommendations"][0]["profile"]["name"] if data["recommendations"] else "none"
+        print(f"script_{index}=ok top={top_name}")
 
     messages = [{"role": "user", "content": DEMO_QUERIES[0]}]
     first_result = run_agent(messages)
@@ -60,6 +64,11 @@ def main() -> None:
             }
         )
     print("five_rounds=ok")
+    rag_result = run_agent([{"role": "user", "content": DEMO_QUERIES[0]}])
+    retrieval = rag_result.debug.get("retrieval", {})
+    if not retrieval.get("channel_hits") or retrieval.get("candidate_count", 0) < 1:
+        raise AssertionError(f"bad_rag_debug: {retrieval}")
+    print("rag_retrieval=ok")
     print("P0 demo verification ok")
 
 

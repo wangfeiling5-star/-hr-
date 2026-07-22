@@ -15,15 +15,10 @@ api/.env
 __pycache__/
 .pytest_cache/
 
-# Local resume data and generated indexes may contain personal information.
-data/resumes/
-data/store/
-
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
 .idea
-.trae/
 .DS_Store
 *.suo
 *.ntvs*

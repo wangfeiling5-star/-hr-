@@ -1,5 +1,6 @@
 import os
 import json
+import re
 
 import httpx
 from dotenv import load_dotenv
@@ -7,7 +8,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-from api.agent_core import REPO_ROOT, latest_user_text, normalize_messages, run_agent
+from api.agent_core import REPO_ROOT, infer_requirement, latest_user_text, normalize_messages, run_agent
 
 load_dotenv(REPO_ROOT / "api" / ".env")
 
@@ -194,6 +195,8 @@ async def synthesize_agent_reply(
     recommendations: list[dict],
     debug: dict,
 ) -> str:
+    if not recommendations or any(not item.get("evidence") for item in recommendations):
+        return result_reply
     api_key = os.getenv("KIMI_API_KEY")
     model = os.getenv("KIMI_MODEL", "kimi-k2.5")
     if os.getenv("AGENT_LLM_SYNTHESIS", "1") == "0" or not api_key or "请在这里填写" in api_key:
@@ -213,10 +216,18 @@ async def synthesize_agent_reply(
                 "role": "user",
                 "content": json.dumps(
                     {
-                        "conversation": [message.model_dump() for message in request.messages],
                         "requirement": requirement,
-                        "recommendations": recommendations,
-                        "debug": debug,
+                        "recommendations": [
+                            {
+                                "resume_id": item.get("resume_id"),
+                                "match_score": item.get("match_score", item.get("score")),
+                                "profile": item.get("profile"),
+                                "reasons": item.get("reasons"),
+                                "concerns": item.get("concerns"),
+                                "evidence": item.get("evidence"),
+                            }
+                            for item in recommendations
+                        ],
                         "draft_reply": result_reply,
                     },
                     ensure_ascii=False,
@@ -237,7 +248,11 @@ async def synthesize_agent_reply(
             .get("content", "")
             .strip()
         )
-        return reply or result_reply
+        if not reply:
+            return result_reply
+        allowed_ids = {int(item["resume_id"]) for item in recommendations}
+        mentioned_ids = {int(item) for item in re.findall(r"resume_id\s*=\s*(\d+)", reply)}
+        return result_reply if mentioned_ids - allowed_ids else reply
     except httpx.HTTPError:
         return result_reply
 
@@ -323,10 +338,13 @@ async def chat(request: ChatRequest) -> ChatResponse:
 
 @app.post("/api/agent/chat", response_model=AgentChatResponse)
 async def agent_chat(request: ChatRequest) -> AgentChatResponse:
+    parse_warning = ""
     try:
         requirement, parsed_by_llm = await parse_requirement_with_llm(request)
     except RequirementParseError as error:
-        raise HTTPException(status_code=502, detail=str(error)) from error
+        parsed_by_llm = False
+        parse_warning = str(error)
+        requirement = infer_requirement([message.model_dump() for message in request.messages])
     try:
         result = run_agent(
             [message.model_dump() for message in request.messages],
@@ -345,5 +363,11 @@ async def agent_chat(request: ChatRequest) -> AgentChatResponse:
         reply=reply,
         requirement=result.requirement,
         recommendations=result.recommendations,
-        debug={**result.debug, "llm_parsed": parsed_by_llm, "llm_synthesized": has_kimi_config()},
+        debug={
+            **result.debug,
+            "llm_parsed": parsed_by_llm,
+            "parse_mode": "llm" if parsed_by_llm else "heuristic",
+            "parse_warning": parse_warning,
+            "llm_synthesized": has_kimi_config(),
+        },
     )

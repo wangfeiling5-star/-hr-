@@ -30,7 +30,13 @@ export function useChat() {
 
     try {
       const response = await sendChatRequest(toChatPayload(nextMessages));
-      appendMessage(createMessage("assistant", response.reply));
+      appendMessage(
+        createMessage("assistant", response.reply, {
+          requirement: response.requirement,
+          recommendations: response.recommendations,
+          debug: response.debug,
+        }),
+      );
     } catch (submitError) {
       const message =
         submitError instanceof Error ? submitError.message : "模型调用失败，请稍后重试。";

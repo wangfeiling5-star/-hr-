@@ -1,6 +1,6 @@
 # HR 人岗匹配 Agent Demo
 
-这是基于 `HR人岗匹配Agent-Demo规划文档.md` 落地的 Demo MVP：HR 在 Web 聊天框输入自然语言岗位需求，系统从本地简历库推荐 Top3 候选人，并输出匹配理由和顾虑，支持继续追问。
+这是 HR 人岗匹配 Agent 的现有 Demo 实现。最新目标与验收基线见 [`HR人岗匹配RAG-Agent规划文档.md`](./HR人岗匹配RAG-Agent规划文档.md)：系统将使用真实云端 Embedding、混合召回和 Reranker，从本地简历库推荐 Top3 候选人，并输出匹配理由、顾虑和可回溯证据。
 
 ## 功能范围
 
@@ -120,8 +120,9 @@ P0 demo verification ok
 2. 启动前端：`npm run dev`
 3. 打开 [http://localhost:5173](http://localhost:5173)
 4. 复制 `data/演示岗位需求脚本.md` 中任意“主问题”到聊天框
-5. 验收页面返回 Top3、匹配度、理由、顾虑
+5. 验收页面返回 Top3、业务匹配分、检索相关分、理由、顾虑和证据片段
 6. 继续输入“这 3 个人里，谁最适合偏交易链路或者高并发场景？”验证追问
+7. 如遇解析失败、向量通道不可用或未执行精排，页面回复会明确显示降级提示，不会直接中断
 
 ## 检查命令
 
@@ -130,3 +131,44 @@ npm run check
 npm run test
 npm run build
 ```
+
+## RAG retrieval matching
+
+The agent now uses a hybrid RAG pipeline: requirement parsing, Chroma vector retrieval, SQLite FTS retrieval, reciprocal-rank fusion, candidate reranking, and evidence-grounded response generation.
+
+Each recommendation can include:
+
+- `match_score` / `business_score`: 人岗业务匹配分
+- `retrieval_score`: 检索相关性分
+- `retrieval_rank` / `reranker_rank`
+- `reranker_score`
+- `evidence`
+- `retrieval_source`
+
+Diagnostics are available under `debug.retrieval`, including channel status, hit counts, merged chunks, candidate counts, and reranker status. The API also returns:
+
+- `debug.parse_mode`: `llm` or `heuristic`
+- `debug.parse_warning`: LLM 需求解析失败时的回退原因
+- `debug.llm_synthesized`: 是否启用 Kimi 结果润色
+
+```env
+SILICONFLOW_API_KEY=your_siliconflow_key
+SILICONFLOW_EMBEDDING_MODEL=BAAI/bge-m3
+SILICONFLOW_BASE_URL=https://api.siliconflow.cn/v1
+RAG_VECTOR_TOP_K=30
+RAG_FTS_TOP_K=30
+RAG_CANDIDATE_TOP_K=3
+RAG_MIN_SCORE=45
+```
+
+Rebuild the vector index after changing resume chunks or the embedding implementation:
+
+```bash
+python api/scripts/build_resume_chroma.py --reset
+```
+
+The vector index must be rebuilt with a configured SiliconFlow key after changing the embedding model. The runtime never substitutes hash or random vectors; without a usable dense embedding index it reports the dense channel as unavailable and falls back to SQLite FTS.
+
+When Chroma is unavailable, retrieval falls back to FTS. The agent does not recommend candidates when neither channel provides evidence.
+
+When LLM requirement parsing fails, `/api/agent/chat` falls back to heuristic parsing instead of returning a hard error. When the cloud reranker is unavailable, the response explicitly marks that reranking was skipped and keeps the RRF ordering for demo continuity.
