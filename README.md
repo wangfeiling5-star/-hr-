@@ -17,21 +17,42 @@
 - `data/store/`：SQLite 和 Chroma 持久化数据
 - 项目根目录文档：Demo 规划与技术说明
 
-## 先填写 Kimi API Key
+## 先填写环境变量
 
 1. 复制 `api/.env.example` 为 `api/.env`
 2. 打开 `api/.env`
-3. 将下面这行里的占位内容替换成你的真实 Key：
+3. 至少填写下面两个 Key：
 
 ```env
 KIMI_API_KEY=请在这里填写你的Kimi_API_Key
+SILICONFLOW_API_KEY=请在这里填写你的SiliconFlow_API_Key
 ```
 
 如需调整模型，也可以修改：
 
 ```env
 KIMI_MODEL=kimi-k2.5
+SILICONFLOW_EMBEDDING_MODEL=BAAI/bge-m3
+SILICONFLOW_RERANK_MODEL=BAAI/bge-reranker-v2-m3
 ```
+
+- `KIMI_API_KEY`：用于需求解析与回复润色
+- `SILICONFLOW_API_KEY`：用于真实 Embedding 与云端 Reranker
+
+## 一键启动
+
+Windows 下可以直接双击或执行：
+
+```bat
+run_demo.bat
+```
+
+这个脚本会：
+
+- 检查 `api/.env`
+- 检查 Python 依赖
+- 检查并安装前端依赖
+- 同时启动后端 `8000` 和前端 `5173`
 
 ## 启动前端
 
@@ -114,6 +135,52 @@ five_rounds=ok
 P0 demo verification ok
 ```
 
+## 离线评测集与指标报告
+
+规划文档要求的固定评测集已经放在：
+
+- `data/eval/relevance_labels.json`
+
+其中包含：
+
+- 20 条固定岗位查询
+- `dev / acceptance` 划分
+- 三级相关性标注：`0=不相关`、`1=部分相关`、`2=高度相关`
+- 每条标签对应的判断依据与简历片段说明
+
+运行离线评测：
+
+```bash
+python api/scripts/evaluate_retrieval.py
+```
+
+输出产物：
+
+- `data/eval/reports/retrieval_report.json`
+- `data/eval/reports/retrieval_report.md`
+
+评测脚本会分别统计以下阶段：
+
+- `Dense only`
+- `BM25 only`
+- `RRF fusion`
+- `Reranker`
+- `Reranker + business constraints`
+
+核心指标包括：
+
+- `Recall@20`
+- `Precision@3`
+- `HitRate@3`
+- `MRR@10`
+- `nDCG@10`
+
+同时也会记录：
+
+- 检索/精排延迟
+- reranker 失败次数
+- 每条查询在不同阶段的 Top3 快照
+
 ## Web 演示步骤
 
 1. 启动后端：`uvicorn api.main:app --reload --host 127.0.0.1 --port 8000`
@@ -154,9 +221,11 @@ Diagnostics are available under `debug.retrieval`, including channel status, hit
 ```env
 SILICONFLOW_API_KEY=your_siliconflow_key
 SILICONFLOW_EMBEDDING_MODEL=BAAI/bge-m3
+SILICONFLOW_RERANK_MODEL=BAAI/bge-reranker-v2-m3
 SILICONFLOW_BASE_URL=https://api.siliconflow.cn/v1
 RAG_VECTOR_TOP_K=30
 RAG_FTS_TOP_K=30
+RAG_RERANK_TOP_K=20
 RAG_CANDIDATE_TOP_K=3
 RAG_MIN_SCORE=45
 ```

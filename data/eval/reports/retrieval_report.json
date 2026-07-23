@@ -1,0 +1,2025 @@
+{
+  "dataset_version": "2026-07-06",
+  "summary": {
+    "overall": {
+      "Dense only": {
+        "query_count": 20,
+        "Recall@20": 0.8042,
+        "Precision@3": 0.35,
+        "HitRate@3": 0.7,
+        "MRR@10": 0.5446,
+        "nDCG@10": 0.5297,
+        "top3_success_count": 14,
+        "top3_success_total": 20,
+        "retrieval_latency_p95_ms": 1735.8,
+        "reranker_latency_p95_ms": 1195.69,
+        "total_latency_p95_ms": 2568.59,
+        "reranker_failure_count": 0
+      },
+      "BM25 only": {
+        "query_count": 20,
+        "Recall@20": 0.4117,
+        "Precision@3": 0.1167,
+        "HitRate@3": 0.2,
+        "MRR@10": 0.2201,
+        "nDCG@10": 0.2167,
+        "top3_success_count": 4,
+        "top3_success_total": 20,
+        "retrieval_latency_p95_ms": 1735.8,
+        "reranker_latency_p95_ms": 1195.69,
+        "total_latency_p95_ms": 2568.59,
+        "reranker_failure_count": 0
+      },
+      "RRF fusion": {
+        "query_count": 20,
+        "Recall@20": 0.8825,
+        "Precision@3": 0.3667,
+        "HitRate@3": 0.65,
+        "MRR@10": 0.5627,
+        "nDCG@10": 0.485,
+        "top3_success_count": 13,
+        "top3_success_total": 20,
+        "retrieval_latency_p95_ms": 1735.8,
+        "reranker_latency_p95_ms": 1195.69,
+        "total_latency_p95_ms": 2568.59,
+        "reranker_failure_count": 0
+      },
+      "Reranker": {
+        "query_count": 20,
+        "Recall@20": 0.8825,
+        "Precision@3": 0.4333,
+        "HitRate@3": 0.9,
+        "MRR@10": 0.7867,
+        "nDCG@10": 0.6772,
+        "top3_success_count": 18,
+        "top3_success_total": 20,
+        "retrieval_latency_p95_ms": 1735.8,
+        "reranker_latency_p95_ms": 1195.69,
+        "total_latency_p95_ms": 2568.59,
+        "reranker_failure_count": 0
+      },
+      "Reranker + business constraints": {
+        "query_count": 20,
+        "Recall@20": 0.8833,
+        "Precision@3": 0.4667,
+        "HitRate@3": 0.75,
+        "MRR@10": 0.6854,
+        "nDCG@10": 0.5554,
+        "top3_success_count": 15,
+        "top3_success_total": 20,
+        "retrieval_latency_p95_ms": 1735.8,
+        "reranker_latency_p95_ms": 1195.69,
+        "total_latency_p95_ms": 2568.59,
+        "reranker_failure_count": 0
+      }
+    },
+    "by_split": {
+      "acceptance": {
+        "Dense only": {
+          "query_count": 5,
+          "Recall@20": 0.91,
+          "Precision@3": 0.3333,
+          "HitRate@3": 0.6,
+          "MRR@10": 0.6,
+          "nDCG@10": 0.6251,
+          "top3_success_count": 3,
+          "top3_success_total": 5,
+          "retrieval_latency_p95_ms": 629.38,
+          "reranker_latency_p95_ms": 1120.62,
+          "total_latency_p95_ms": 1750.0,
+          "reranker_failure_count": 0
+        },
+        "BM25 only": {
+          "query_count": 5,
+          "Recall@20": 0.38,
+          "Precision@3": 0.2,
+          "HitRate@3": 0.4,
+          "MRR@10": 0.2952,
+          "nDCG@10": 0.2788,
+          "top3_success_count": 2,
+          "top3_success_total": 5,
+          "retrieval_latency_p95_ms": 629.38,
+          "reranker_latency_p95_ms": 1120.62,
+          "total_latency_p95_ms": 1750.0,
+          "reranker_failure_count": 0
+        },
+        "RRF fusion": {
+          "query_count": 5,
+          "Recall@20": 1.0,
+          "Precision@3": 0.5333,
+          "HitRate@3": 0.8,
+          "MRR@10": 0.7667,
+          "nDCG@10": 0.6164,
+          "top3_success_count": 4,
+          "top3_success_total": 5,
+          "retrieval_latency_p95_ms": 629.38,
+          "reranker_latency_p95_ms": 1120.62,
+          "total_latency_p95_ms": 1750.0,
+          "reranker_failure_count": 0
+        },
+        "Reranker": {
+          "query_count": 5,
+          "Recall@20": 1.0,
+          "Precision@3": 0.4,
+          "HitRate@3": 1.0,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.7927,
+          "top3_success_count": 5,
+          "top3_success_total": 5,
+          "retrieval_latency_p95_ms": 629.38,
+          "reranker_latency_p95_ms": 1120.62,
+          "total_latency_p95_ms": 1750.0,
+          "reranker_failure_count": 0
+        },
+        "Reranker + business constraints": {
+          "query_count": 5,
+          "Recall@20": 1.0,
+          "Precision@3": 0.4,
+          "HitRate@3": 0.8,
+          "MRR@10": 0.625,
+          "nDCG@10": 0.5795,
+          "top3_success_count": 4,
+          "top3_success_total": 5,
+          "retrieval_latency_p95_ms": 629.38,
+          "reranker_latency_p95_ms": 1120.62,
+          "total_latency_p95_ms": 1750.0,
+          "reranker_failure_count": 0
+        }
+      },
+      "dev": {
+        "Dense only": {
+          "query_count": 15,
+          "Recall@20": 0.7689,
+          "Precision@3": 0.3556,
+          "HitRate@3": 0.7333,
+          "MRR@10": 0.5262,
+          "nDCG@10": 0.4979,
+          "top3_success_count": 11,
+          "top3_success_total": 15,
+          "retrieval_latency_p95_ms": 1800.13,
+          "reranker_latency_p95_ms": 1395.56,
+          "total_latency_p95_ms": 2758.03,
+          "reranker_failure_count": 0
+        },
+        "BM25 only": {
+          "query_count": 15,
+          "Recall@20": 0.4222,
+          "Precision@3": 0.0889,
+          "HitRate@3": 0.1333,
+          "MRR@10": 0.1951,
+          "nDCG@10": 0.196,
+          "top3_success_count": 2,
+          "top3_success_total": 15,
+          "retrieval_latency_p95_ms": 1800.13,
+          "reranker_latency_p95_ms": 1395.56,
+          "total_latency_p95_ms": 2758.03,
+          "reranker_failure_count": 0
+        },
+        "RRF fusion": {
+          "query_count": 15,
+          "Recall@20": 0.8433,
+          "Precision@3": 0.3111,
+          "HitRate@3": 0.6,
+          "MRR@10": 0.4947,
+          "nDCG@10": 0.4411,
+          "top3_success_count": 9,
+          "top3_success_total": 15,
+          "retrieval_latency_p95_ms": 1800.13,
+          "reranker_latency_p95_ms": 1395.56,
+          "total_latency_p95_ms": 2758.03,
+          "reranker_failure_count": 0
+        },
+        "Reranker": {
+          "query_count": 15,
+          "Recall@20": 0.8433,
+          "Precision@3": 0.4444,
+          "HitRate@3": 0.8667,
+          "MRR@10": 0.7156,
+          "nDCG@10": 0.6387,
+          "top3_success_count": 13,
+          "top3_success_total": 15,
+          "retrieval_latency_p95_ms": 1800.13,
+          "reranker_latency_p95_ms": 1395.56,
+          "total_latency_p95_ms": 2758.03,
+          "reranker_failure_count": 0
+        },
+        "Reranker + business constraints": {
+          "query_count": 15,
+          "Recall@20": 0.8444,
+          "Precision@3": 0.4889,
+          "HitRate@3": 0.7333,
+          "MRR@10": 0.7056,
+          "nDCG@10": 0.5473,
+          "top3_success_count": 11,
+          "top3_success_total": 15,
+          "retrieval_latency_p95_ms": 1800.13,
+          "reranker_latency_p95_ms": 1395.56,
+          "total_latency_p95_ms": 2758.03,
+          "reranker_failure_count": 0
+        }
+      }
+    }
+  },
+  "results": [
+    {
+      "query_id": "dev_01",
+      "split": "dev",
+      "text": "找一个 5 年以上 Java 后端工程师，做过支付或订单系统，最好在深圳，本科及以上。",
+      "notes": "验证 Java/深圳/高年限的召回。",
+      "metrics": {
+        "Dense only": {
+          "Recall@20": 0.8,
+          "Precision@3": 0.6666666666666666,
+          "HitRate@3": 0.0,
+          "MRR@10": 0.5,
+          "nDCG@10": 0.5213714465575053
+        },
+        "BM25 only": {
+          "Recall@20": 0.6,
+          "Precision@3": 0.3333333333333333,
+          "HitRate@3": 0.0,
+          "MRR@10": 0.3333333333333333,
+          "nDCG@10": 0.18265783083079448
+        },
+        "RRF fusion": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.3333333333333333,
+          "HitRate@3": 0.0,
+          "MRR@10": 0.5,
+          "nDCG@10": 0.3233329983405628
+        },
+        "Reranker": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.0,
+          "HitRate@3": 0.0,
+          "MRR@10": 0.2,
+          "nDCG@10": 0.2806715885782159
+        },
+        "Reranker + business constraints": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.3333333333333333,
+          "HitRate@3": 1.0,
+          "MRR@10": 0.5,
+          "nDCG@10": 0.5017763361961302
+        }
+      },
+      "latency_ms": {
+        "retrieval": 1735.8,
+        "reranker": 832.79,
+        "total": 2568.59
+      },
+      "debug": {
+        "channels": {
+          "chroma": "ok",
+          "fts": "ok"
+        },
+        "channel_hits": {
+          "chroma": 30,
+          "fts": 25
+        },
+        "merged_chunks": 47,
+        "candidate_count": 23,
+        "reranker": {
+          "status": "ok",
+          "input_candidates": 20
+        }
+      },
+      "top3": {
+        "Dense only": [
+          28,
+          29,
+          14
+        ],
+        "BM25 only": [
+          69,
+          31,
+          14
+        ],
+        "RRF fusion": [
+          28,
+          29,
+          8
+        ],
+        "Reranker": [
+          28,
+          31,
+          45
+        ],
+        "Reranker + business constraints": [
+          35,
+          67,
+          49
+        ]
+      }
+    },
+    {
+      "query_id": "dev_02",
+      "split": "dev",
+      "text": "找一个 Java 架构师或技术经理，10 年左右经验，有团队管理和大型项目经验。",
+      "notes": "验证高年限架构/管理型技术人。",
+      "metrics": {
+        "Dense only": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.3333333333333333,
+          "HitRate@3": 1.0,
+          "MRR@10": 0.5,
+          "nDCG@10": 0.4635596125631667
+        },
+        "BM25 only": {
+          "Recall@20": 0.6,
+          "Precision@3": 0.0,
+          "HitRate@3": 0.0,
+          "MRR@10": 0.25,
+          "nDCG@10": 0.3236703765964914
+        },
+        "RRF fusion": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.3333333333333333,
+          "HitRate@3": 1.0,
+          "MRR@10": 0.5,
+          "nDCG@10": 0.4245323811744886
+        },
+        "Reranker": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.6666666666666666,
+          "HitRate@3": 1.0,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.6785815599127776
+        },
+        "Reranker + business constraints": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.6666666666666666,
+          "HitRate@3": 1.0,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.8255651940873588
+        }
+      },
+      "latency_ms": {
+        "retrieval": 591.21,
+        "reranker": 1395.56,
+        "total": 1986.77
+      },
+      "debug": {
+        "channels": {
+          "chroma": "ok",
+          "fts": "ok"
+        },
+        "channel_hits": {
+          "chroma": 30,
+          "fts": 25
+        },
+        "merged_chunks": 47,
+        "candidate_count": 22,
+        "reranker": {
+          "status": "ok",
+          "input_candidates": 20
+        }
+      },
+      "top3": {
+        "Dense only": [
+          35,
+          29,
+          28
+        ],
+        "BM25 only": [
+          69,
+          31,
+          14
+        ],
+        "RRF fusion": [
+          28,
+          29,
+          14
+        ],
+        "Reranker": [
+          29,
+          21,
+          35
+        ],
+        "Reranker + business constraints": [
+          29,
+          45,
+          9
+        ]
+      }
+    },
+    {
+      "query_id": "dev_03",
+      "split": "dev",
+      "text": "找一个 Android 或手机软件方向工程师，熟悉 Linux 或嵌入式，最好在深圳。",
+      "notes": "验证 Android/手机软件方向。",
+      "metrics": {
+        "Dense only": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.3333333333333333,
+          "HitRate@3": 1.0,
+          "MRR@10": 0.5,
+          "nDCG@10": 0.6490674199378236
+        },
+        "BM25 only": {
+          "Recall@20": 0.0,
+          "Precision@3": 0.0,
+          "HitRate@3": 0.0,
+          "MRR@10": 0.0,
+          "nDCG@10": 0.0
+        },
+        "RRF fusion": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.3333333333333333,
+          "HitRate@3": 1.0,
+          "MRR@10": 0.5,
+          "nDCG@10": 0.6490674199378236
+        },
+        "Reranker": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.3333333333333333,
+          "HitRate@3": 1.0,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.830001522792015
+        },
+        "Reranker + business constraints": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.6666666666666666,
+          "HitRate@3": 1.0,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.9072836011519267
+        }
+      },
+      "latency_ms": {
+        "retrieval": 1158.94,
+        "reranker": 1139.48,
+        "total": 2298.42
+      },
+      "debug": {
+        "channels": {
+          "chroma": "ok",
+          "fts": "ok"
+        },
+        "channel_hits": {
+          "chroma": 30,
+          "fts": 0
+        },
+        "merged_chunks": 30,
+        "candidate_count": 19,
+        "reranker": {
+          "status": "ok",
+          "input_candidates": 19
+        }
+      },
+      "top3": {
+        "Dense only": [
+          28,
+          4,
+          18
+        ],
+        "BM25 only": [],
+        "RRF fusion": [
+          28,
+          4,
+          18
+        ],
+        "Reranker": [
+          4,
+          18,
+          45
+        ],
+        "Reranker + business constraints": [
+          4,
+          67,
+          18
+        ]
+      }
+    },
+    {
+      "query_id": "dev_04",
+      "split": "dev",
+      "text": "找一个 Python 或云计算方向工程师，最好有系统架构或平台经验。",
+      "notes": "验证 Python/云计算/平台型检索。",
+      "metrics": {
+        "Dense only": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.3333333333333333,
+          "HitRate@3": 1.0,
+          "MRR@10": 0.3333333333333333,
+          "nDCG@10": 0.5180361150363253
+        },
+        "BM25 only": {
+          "Recall@20": 0.75,
+          "Precision@3": 0.6666666666666666,
+          "HitRate@3": 1.0,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.9141404765548908
+        },
+        "RRF fusion": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.6666666666666666,
+          "HitRate@3": 1.0,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.7186131189150999
+        },
+        "Reranker": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.6666666666666666,
+          "HitRate@3": 1.0,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.9039307613730447
+        },
+        "Reranker + business constraints": {
+          "Recall@20": 1.0,
+          "Precision@3": 1.0,
+          "HitRate@3": 1.0,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.9924746272747981
+        }
+      },
+      "latency_ms": {
+        "retrieval": 645.59,
+        "reranker": 842.22,
+        "total": 1487.81
+      },
+      "debug": {
+        "channels": {
+          "chroma": "ok",
+          "fts": "ok"
+        },
+        "channel_hits": {
+          "chroma": 30,
+          "fts": 14
+        },
+        "merged_chunks": 36,
+        "candidate_count": 16,
+        "reranker": {
+          "status": "ok",
+          "input_candidates": 16
+        }
+      },
+      "top3": {
+        "Dense only": [
+          35,
+          28,
+          29
+        ],
+        "BM25 only": [
+          9,
+          29,
+          31
+        ],
+        "RRF fusion": [
+          14,
+          9,
+          31
+        ],
+        "Reranker": [
+          29,
+          31,
+          9
+        ],
+        "Reranker + business constraints": [
+          29,
+          9,
+          14
+        ]
+      }
+    },
+    {
+      "query_id": "dev_05",
+      "split": "dev",
+      "text": "找一个资深 Java 工程师，熟悉 SQL 和 Linux，地点深圳或上海都可以。",
+      "notes": "验证典型 Java + SQL + Linux 组合。",
+      "metrics": {
+        "Dense only": {
+          "Recall@20": 0.8,
+          "Precision@3": 0.3333333333333333,
+          "HitRate@3": 1.0,
+          "MRR@10": 0.3333333333333333,
+          "nDCG@10": 0.34590475968363393
+        },
+        "BM25 only": {
+          "Recall@20": 0.8,
+          "Precision@3": 0.0,
+          "HitRate@3": 0.0,
+          "MRR@10": 0.2,
+          "nDCG@10": 0.3934221701304602
+        },
+        "RRF fusion": {
+          "Recall@20": 0.8,
+          "Precision@3": 0.3333333333333333,
+          "HitRate@3": 1.0,
+          "MRR@10": 0.3333333333333333,
+          "nDCG@10": 0.3595234032494934
+        },
+        "Reranker": {
+          "Recall@20": 0.8,
+          "Precision@3": 0.3333333333333333,
+          "HitRate@3": 1.0,
+          "MRR@10": 0.3333333333333333,
+          "nDCG@10": 0.3443806998701765
+        },
+        "Reranker + business constraints": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.6666666666666666,
+          "HitRate@3": 1.0,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.557505327736571
+        }
+      },
+      "latency_ms": {
+        "retrieval": 630.04,
+        "reranker": 1094.43,
+        "total": 1724.47
+      },
+      "debug": {
+        "channels": {
+          "chroma": "ok",
+          "fts": "ok"
+        },
+        "channel_hits": {
+          "chroma": 30,
+          "fts": 30
+        },
+        "merged_chunks": 50,
+        "candidate_count": 23,
+        "reranker": {
+          "status": "ok",
+          "input_candidates": 20
+        }
+      },
+      "top3": {
+        "Dense only": [
+          28,
+          35,
+          29
+        ],
+        "BM25 only": [
+          69,
+          8,
+          28
+        ],
+        "RRF fusion": [
+          28,
+          8,
+          29
+        ],
+        "Reranker": [
+          28,
+          15,
+          29
+        ],
+        "Reranker + business constraints": [
+          67,
+          16,
+          29
+        ]
+      }
+    },
+    {
+      "query_id": "dev_06",
+      "split": "dev",
+      "text": "找一个做网站建设、ASP 程序和网页制作的人，最好会 SQL Server。",
+      "notes": "验证传统网站/ASP 方向。",
+      "metrics": {
+        "Dense only": {
+          "Recall@20": 0.6666666666666666,
+          "Precision@3": 0.3333333333333333,
+          "HitRate@3": 1.0,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.8025953174147523
+        },
+        "BM25 only": {
+          "Recall@20": 0.6666666666666666,
+          "Precision@3": 0.0,
+          "HitRate@3": 0.0,
+          "MRR@10": 0.14285714285714285,
+          "nDCG@10": 0.08069208464393396
+        },
+        "RRF fusion": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.0,
+          "HitRate@3": 0.0,
+          "MRR@10": 0.14285714285714285,
+          "nDCG@10": 0.29061927553937766
+        },
+        "Reranker": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.6666666666666666,
+          "HitRate@3": 1.0,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.9515234565959557
+        },
+        "Reranker + business constraints": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.0,
+          "HitRate@3": 0.0,
+          "MRR@10": 0.0,
+          "nDCG@10": 0.0
+        }
+      },
+      "latency_ms": {
+        "retrieval": 1800.13,
+        "reranker": 957.9,
+        "total": 2758.03
+      },
+      "debug": {
+        "channels": {
+          "chroma": "ok",
+          "fts": "ok"
+        },
+        "channel_hits": {
+          "chroma": 30,
+          "fts": 23
+        },
+        "merged_chunks": 43,
+        "candidate_count": 21,
+        "reranker": {
+          "status": "ok",
+          "input_candidates": 20
+        }
+      },
+      "top3": {
+        "Dense only": [
+          46,
+          35,
+          28
+        ],
+        "BM25 only": [
+          33,
+          8,
+          69
+        ],
+        "RRF fusion": [
+          28,
+          8,
+          69
+        ],
+        "Reranker": [
+          46,
+          16,
+          27
+        ],
+        "Reranker + business constraints": [
+          16,
+          8,
+          14
+        ]
+      }
+    },
+    {
+      "query_id": "dev_07",
+      "split": "dev",
+      "text": "找一个测试工程师，要求会 Java、Linux 和数据库，有 2 年以上经验。",
+      "notes": "验证测试/QA 简历的可召回性。",
+      "metrics": {
+        "Dense only": {
+          "Recall@20": 0.75,
+          "Precision@3": 0.0,
+          "HitRate@3": 0.0,
+          "MRR@10": 0.25,
+          "nDCG@10": 0.4246972569071893
+        },
+        "BM25 only": {
+          "Recall@20": 0.75,
+          "Precision@3": 0.0,
+          "HitRate@3": 0.0,
+          "MRR@10": 0.2,
+          "nDCG@10": 0.14817535477074154
+        },
+        "RRF fusion": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.0,
+          "HitRate@3": 0.0,
+          "MRR@10": 0.16666666666666666,
+          "nDCG@10": 0.2681953641940978
+        },
+        "Reranker": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.3333333333333333,
+          "HitRate@3": 1.0,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.808824845542394
+        },
+        "Reranker + business constraints": {
+          "Recall@20": 0.75,
+          "Precision@3": 0.3333333333333333,
+          "HitRate@3": 1.0,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.7307367417534506
+        }
+      },
+      "latency_ms": {
+        "retrieval": 573.76,
+        "reranker": 969.06,
+        "total": 1542.82
+      },
+      "debug": {
+        "channels": {
+          "chroma": "ok",
+          "fts": "ok"
+        },
+        "channel_hits": {
+          "chroma": 30,
+          "fts": 30
+        },
+        "merged_chunks": 46,
+        "candidate_count": 22,
+        "reranker": {
+          "status": "ok",
+          "input_candidates": 20
+        }
+      },
+      "top3": {
+        "Dense only": [
+          35,
+          28,
+          29
+        ],
+        "BM25 only": [
+          69,
+          8,
+          28
+        ],
+        "RRF fusion": [
+          28,
+          29,
+          8
+        ],
+        "Reranker": [
+          15,
+          28,
+          8
+        ],
+        "Reranker + business constraints": [
+          15,
+          8,
+          29
+        ]
+      }
+    },
+    {
+      "query_id": "dev_08",
+      "split": "dev",
+      "text": "找一个数据库或 SQL 开发工程师，最好也懂 JavaEE。",
+      "notes": "验证 SQL/数据库方向。",
+      "metrics": {
+        "Dense only": {
+          "Recall@20": 0.6,
+          "Precision@3": 0.0,
+          "HitRate@3": 0.0,
+          "MRR@10": 0.14285714285714285,
+          "nDCG@10": 0.17748563275302895
+        },
+        "BM25 only": {
+          "Recall@20": 0.6,
+          "Precision@3": 0.0,
+          "HitRate@3": 0.0,
+          "MRR@10": 0.2,
+          "nDCG@10": 0.09374310188082642
+        },
+        "RRF fusion": {
+          "Recall@20": 0.8,
+          "Precision@3": 0.0,
+          "HitRate@3": 0.0,
+          "MRR@10": 0.16666666666666666,
+          "nDCG@10": 0.1919591227375967
+        },
+        "Reranker": {
+          "Recall@20": 0.8,
+          "Precision@3": 0.3333333333333333,
+          "HitRate@3": 1.0,
+          "MRR@10": 0.5,
+          "nDCG@10": 0.48545480349337505
+        },
+        "Reranker + business constraints": {
+          "Recall@20": 0.8,
+          "Precision@3": 0.0,
+          "HitRate@3": 0.0,
+          "MRR@10": 0.25,
+          "nDCG@10": 0.05973058617951576
+        }
+      },
+      "latency_ms": {
+        "retrieval": 555.13,
+        "reranker": 946.64,
+        "total": 1501.77
+      },
+      "debug": {
+        "channels": {
+          "chroma": "ok",
+          "fts": "ok"
+        },
+        "channel_hits": {
+          "chroma": 30,
+          "fts": 30
+        },
+        "merged_chunks": 47,
+        "candidate_count": 22,
+        "reranker": {
+          "status": "ok",
+          "input_candidates": 20
+        }
+      },
+      "top3": {
+        "Dense only": [
+          35,
+          8,
+          29
+        ],
+        "BM25 only": [
+          69,
+          8,
+          28
+        ],
+        "RRF fusion": [
+          8,
+          69,
+          28
+        ],
+        "Reranker": [
+          28,
+          56,
+          33
+        ],
+        "Reranker + business constraints": [
+          29,
+          9,
+          8
+        ]
+      }
+    },
+    {
+      "query_id": "dev_09",
+      "split": "dev",
+      "text": "找一个 2 到 3 年经验的 JavaEE 工程师，熟悉 Spring、Hibernate，最好在上海。",
+      "notes": "验证中级 JavaEE 场景。",
+      "metrics": {
+        "Dense only": {
+          "Recall@20": 0.4,
+          "Precision@3": 0.3333333333333333,
+          "HitRate@3": 1.0,
+          "MRR@10": 0.3333333333333333,
+          "nDCG@10": 0.24153350098894139
+        },
+        "BM25 only": {
+          "Recall@20": 0.0,
+          "Precision@3": 0.0,
+          "HitRate@3": 0.0,
+          "MRR@10": 0.0,
+          "nDCG@10": 0.0
+        },
+        "RRF fusion": {
+          "Recall@20": 0.4,
+          "Precision@3": 0.0,
+          "HitRate@3": 0.0,
+          "MRR@10": 0.16666666666666666,
+          "nDCG@10": 0.17207193795924702
+        },
+        "Reranker": {
+          "Recall@20": 0.4,
+          "Precision@3": 0.3333333333333333,
+          "HitRate@3": 1.0,
+          "MRR@10": 0.5,
+          "nDCG@10": 0.4658036785090359
+        },
+        "Reranker + business constraints": {
+          "Recall@20": 0.4,
+          "Precision@3": 0.0,
+          "HitRate@3": 0.0,
+          "MRR@10": 0.0,
+          "nDCG@10": 0.0
+        }
+      },
+      "latency_ms": {
+        "retrieval": 586.18,
+        "reranker": 950.78,
+        "total": 1536.96
+      },
+      "debug": {
+        "channels": {
+          "chroma": "ok",
+          "fts": "ok"
+        },
+        "channel_hits": {
+          "chroma": 30,
+          "fts": 25
+        },
+        "merged_chunks": 46,
+        "candidate_count": 22,
+        "reranker": {
+          "status": "ok",
+          "input_candidates": 20
+        }
+      },
+      "top3": {
+        "Dense only": [
+          14,
+          29,
+          56
+        ],
+        "BM25 only": [
+          69,
+          31,
+          14
+        ],
+        "RRF fusion": [
+          14,
+          28,
+          31
+        ],
+        "Reranker": [
+          14,
+          56,
+          31
+        ],
+        "Reranker + business constraints": [
+          14,
+          29,
+          8
+        ]
+      }
+    },
+    {
+      "query_id": "dev_10",
+      "split": "dev",
+      "text": "找一个企业级项目经验强的技术支持或实施工程师，懂 Java 和 Linux。",
+      "notes": "验证支持/实施类技术岗位。",
+      "metrics": {
+        "Dense only": {
+          "Recall@20": 0.5,
+          "Precision@3": 0.0,
+          "HitRate@3": 0.0,
+          "MRR@10": 0.16666666666666666,
+          "nDCG@10": 0.23314061246169993
+        },
+        "BM25 only": {
+          "Recall@20": 0.5,
+          "Precision@3": 0.3333333333333333,
+          "HitRate@3": 1.0,
+          "MRR@10": 0.3333333333333333,
+          "nDCG@10": 0.3092711542761129
+        },
+        "RRF fusion": {
+          "Recall@20": 0.5,
+          "Precision@3": 0.3333333333333333,
+          "HitRate@3": 1.0,
+          "MRR@10": 0.3333333333333333,
+          "nDCG@10": 0.2575785703353275
+        },
+        "Reranker": {
+          "Recall@20": 0.5,
+          "Precision@3": 0.0,
+          "HitRate@3": 0.0,
+          "MRR@10": 0.2,
+          "nDCG@10": 0.24892792250015677
+        },
+        "Reranker + business constraints": {
+          "Recall@20": 0.5,
+          "Precision@3": 0.3333333333333333,
+          "HitRate@3": 1.0,
+          "MRR@10": 0.3333333333333333,
+          "nDCG@10": 0.2575785703353275
+        }
+      },
+      "latency_ms": {
+        "retrieval": 618.42,
+        "reranker": 978.93,
+        "total": 1597.35
+      },
+      "debug": {
+        "channels": {
+          "chroma": "ok",
+          "fts": "ok"
+        },
+        "channel_hits": {
+          "chroma": 30,
+          "fts": 25
+        },
+        "merged_chunks": 44,
+        "candidate_count": 21,
+        "reranker": {
+          "status": "ok",
+          "input_candidates": 20
+        }
+      },
+      "top3": {
+        "Dense only": [
+          28,
+          35,
+          29
+        ],
+        "BM25 only": [
+          69,
+          31,
+          14
+        ],
+        "RRF fusion": [
+          28,
+          31,
+          14
+        ],
+        "Reranker": [
+          28,
+          29,
+          15
+        ],
+        "Reranker + business constraints": [
+          29,
+          15,
+          14
+        ]
+      }
+    },
+    {
+      "query_id": "dev_11",
+      "split": "dev",
+      "text": "找一个 HR 经理或人事主管，擅长招聘、培训和员工关系，地点北京或上海。",
+      "notes": "验证非技术 HR 方向。",
+      "metrics": {
+        "Dense only": {
+          "Recall@20": 0.75,
+          "Precision@3": 0.6666666666666666,
+          "HitRate@3": 1.0,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.8488398459141359
+        },
+        "BM25 only": {
+          "Recall@20": 0.0,
+          "Precision@3": 0.0,
+          "HitRate@3": 0.0,
+          "MRR@10": 0.0,
+          "nDCG@10": 0.0
+        },
+        "RRF fusion": {
+          "Recall@20": 0.75,
+          "Precision@3": 0.6666666666666666,
+          "HitRate@3": 1.0,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.8488398459141359
+        },
+        "Reranker": {
+          "Recall@20": 0.75,
+          "Precision@3": 0.6666666666666666,
+          "HitRate@3": 1.0,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.9064043257760946
+        },
+        "Reranker + business constraints": {
+          "Recall@20": 0.75,
+          "Precision@3": 0.6666666666666666,
+          "HitRate@3": 1.0,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.9064043257760946
+        }
+      },
+      "latency_ms": {
+        "retrieval": 590.32,
+        "reranker": 940.72,
+        "total": 1531.04
+      },
+      "debug": {
+        "channels": {
+          "chroma": "ok",
+          "fts": "ok"
+        },
+        "channel_hits": {
+          "chroma": 30,
+          "fts": 0
+        },
+        "merged_chunks": 30,
+        "candidate_count": 19,
+        "reranker": {
+          "status": "ok",
+          "input_candidates": 19
+        }
+      },
+      "top3": {
+        "Dense only": [
+          20,
+          3,
+          60
+        ],
+        "BM25 only": [],
+        "RRF fusion": [
+          20,
+          3,
+          60
+        ],
+        "Reranker": [
+          20,
+          1,
+          3
+        ],
+        "Reranker + business constraints": [
+          20,
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "query_id": "dev_12",
+      "split": "dev",
+      "text": "找一个做人力资源咨询、猎头或客户经理的人，最好在广州。",
+      "notes": "验证人才服务与销售场景。",
+      "metrics": {
+        "Dense only": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.6666666666666666,
+          "HitRate@3": 1.0,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.8651326661581571
+        },
+        "BM25 only": {
+          "Recall@20": 0.0,
+          "Precision@3": 0.0,
+          "HitRate@3": 0.0,
+          "MRR@10": 0.0,
+          "nDCG@10": 0.0
+        },
+        "RRF fusion": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.6666666666666666,
+          "HitRate@3": 1.0,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.8651326661581571
+        },
+        "Reranker": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.3333333333333333,
+          "HitRate@3": 1.0,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.7268196004381227
+        },
+        "Reranker + business constraints": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.6666666666666666,
+          "HitRate@3": 1.0,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.7693088560066211
+        }
+      },
+      "latency_ms": {
+        "retrieval": 598.6,
+        "reranker": 921.94,
+        "total": 1520.54
+      },
+      "debug": {
+        "channels": {
+          "chroma": "ok",
+          "fts": "ok"
+        },
+        "channel_hits": {
+          "chroma": 30,
+          "fts": 0
+        },
+        "merged_chunks": 30,
+        "candidate_count": 21,
+        "reranker": {
+          "status": "ok",
+          "input_candidates": 20
+        }
+      },
+      "top3": {
+        "Dense only": [
+          26,
+          20,
+          3
+        ],
+        "BM25 only": [],
+        "RRF fusion": [
+          26,
+          20,
+          3
+        ],
+        "Reranker": [
+          26,
+          12,
+          32
+        ],
+        "Reranker + business constraints": [
+          60,
+          26,
+          12
+        ]
+      }
+    },
+    {
+      "query_id": "dev_13",
+      "split": "dev",
+      "text": "找一个应届或初级 Java 开发，懂 Linux 和数据库，北京优先。",
+      "notes": "验证初级/应届技术岗。",
+      "metrics": {
+        "Dense only": {
+          "Recall@20": 0.6666666666666666,
+          "Precision@3": 0.3333333333333333,
+          "HitRate@3": 1.0,
+          "MRR@10": 0.3333333333333333,
+          "nDCG@10": 0.2781491965442198
+        },
+        "BM25 only": {
+          "Recall@20": 0.6666666666666666,
+          "Precision@3": 0.0,
+          "HitRate@3": 0.0,
+          "MRR@10": 0.1,
+          "nDCG@10": 0.1608062983790299
+        },
+        "RRF fusion": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.0,
+          "HitRate@3": 0.0,
+          "MRR@10": 0.1111111111111111,
+          "nDCG@10": 0.1674625028592927
+        },
+        "Reranker": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.6666666666666666,
+          "HitRate@3": 1.0,
+          "MRR@10": 0.5,
+          "nDCG@10": 0.6589072019378878
+        },
+        "Reranker + business constraints": {
+          "Recall@20": 0.6666666666666666,
+          "Precision@3": 0.3333333333333333,
+          "HitRate@3": 0.0,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.35289530055543933
+        }
+      },
+      "latency_ms": {
+        "retrieval": 597.19,
+        "reranker": 994.26,
+        "total": 1591.45
+      },
+      "debug": {
+        "channels": {
+          "chroma": "ok",
+          "fts": "ok"
+        },
+        "channel_hits": {
+          "chroma": 30,
+          "fts": 30
+        },
+        "merged_chunks": 52,
+        "candidate_count": 24,
+        "reranker": {
+          "status": "ok",
+          "input_candidates": 20
+        }
+      },
+      "top3": {
+        "Dense only": [
+          28,
+          49,
+          44
+        ],
+        "BM25 only": [
+          69,
+          8,
+          28
+        ],
+        "RRF fusion": [
+          28,
+          29,
+          8
+        ],
+        "Reranker": [
+          28,
+          27,
+          15
+        ],
+        "Reranker + business constraints": [
+          15,
+          29,
+          69
+        ]
+      }
+    },
+    {
+      "query_id": "dev_14",
+      "split": "dev",
+      "text": "找一个项目经理或团队管理型候选人，有软件开发背景，8 年以上。",
+      "notes": "验证项目管理和技术管理混合场景。",
+      "metrics": {
+        "Dense only": {
+          "Recall@20": 0.8,
+          "Precision@3": 0.3333333333333333,
+          "HitRate@3": 1.0,
+          "MRR@10": 0.5,
+          "nDCG@10": 0.3047813445164083
+        },
+        "BM25 only": {
+          "Recall@20": 0.0,
+          "Precision@3": 0.0,
+          "HitRate@3": 0.0,
+          "MRR@10": 0.0,
+          "nDCG@10": 0.0
+        },
+        "RRF fusion": {
+          "Recall@20": 0.8,
+          "Precision@3": 0.3333333333333333,
+          "HitRate@3": 1.0,
+          "MRR@10": 0.5,
+          "nDCG@10": 0.3047813445164083
+        },
+        "Reranker": {
+          "Recall@20": 0.8,
+          "Precision@3": 0.6666666666666666,
+          "HitRate@3": 1.0,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.6747899021125646
+        },
+        "Reranker + business constraints": {
+          "Recall@20": 1.0,
+          "Precision@3": 1.0,
+          "HitRate@3": 1.0,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.7331906713028675
+        }
+      },
+      "latency_ms": {
+        "retrieval": 626.97,
+        "reranker": 1195.69,
+        "total": 1822.66
+      },
+      "debug": {
+        "channels": {
+          "chroma": "ok",
+          "fts": "ok"
+        },
+        "channel_hits": {
+          "chroma": 30,
+          "fts": 0
+        },
+        "merged_chunks": 30,
+        "candidate_count": 25,
+        "reranker": {
+          "status": "ok",
+          "input_candidates": 20
+        }
+      },
+      "top3": {
+        "Dense only": [
+          35,
+          29,
+          33
+        ],
+        "BM25 only": [],
+        "RRF fusion": [
+          35,
+          29,
+          33
+        ],
+        "Reranker": [
+          9,
+          29,
+          21
+        ],
+        "Reranker + business constraints": [
+          9,
+          29,
+          60
+        ]
+      }
+    },
+    {
+      "query_id": "dev_15",
+      "split": "dev",
+      "text": "找一个做人力资源分析、招聘数据统计或报表相关工作的人。",
+      "notes": "验证偏数据分析的 HR 语义检索。",
+      "metrics": {
+        "Dense only": {
+          "Recall@20": 0.8,
+          "Precision@3": 0.6666666666666666,
+          "HitRate@3": 1.0,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.7939490475437133
+        },
+        "BM25 only": {
+          "Recall@20": 0.4,
+          "Precision@3": 0.0,
+          "HitRate@3": 0.0,
+          "MRR@10": 0.16666666666666666,
+          "nDCG@10": 0.33309427195187463
+        },
+        "RRF fusion": {
+          "Recall@20": 0.6,
+          "Precision@3": 0.6666666666666666,
+          "HitRate@3": 1.0,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.775397393719559
+        },
+        "Reranker": {
+          "Recall@20": 0.6,
+          "Precision@3": 0.6666666666666666,
+          "HitRate@3": 1.0,
+          "MRR@10": 0.5,
+          "nDCG@10": 0.6156633900822389
+        },
+        "Reranker + business constraints": {
+          "Recall@20": 0.8,
+          "Precision@3": 0.6666666666666666,
+          "HitRate@3": 1.0,
+          "MRR@10": 0.5,
+          "nDCG@10": 0.6156633900822389
+        }
+      },
+      "latency_ms": {
+        "retrieval": 583.71,
+        "reranker": 1023.76,
+        "total": 1607.47
+      },
+      "debug": {
+        "channels": {
+          "chroma": "ok",
+          "fts": "ok"
+        },
+        "channel_hits": {
+          "chroma": 30,
+          "fts": 8
+        },
+        "merged_chunks": 34,
+        "candidate_count": 24,
+        "reranker": {
+          "status": "ok",
+          "input_candidates": 20
+        }
+      },
+      "top3": {
+        "Dense only": [
+          20,
+          3,
+          1
+        ],
+        "BM25 only": [
+          48,
+          37,
+          52
+        ],
+        "RRF fusion": [
+          20,
+          3,
+          1
+        ],
+        "Reranker": [
+          3,
+          1,
+          20
+        ],
+        "Reranker + business constraints": [
+          3,
+          1,
+          20
+        ]
+      }
+    },
+    {
+      "query_id": "acc_01",
+      "split": "acceptance",
+      "text": "找一个资深 Java 后端，最好在深圳，擅长高并发或交易链路。",
+      "notes": "固定验收集：检验 Top3 是否能命中最强 Java/深圳 候选。",
+      "metrics": {
+        "Dense only": {
+          "Recall@20": 0.75,
+          "Precision@3": 0.3333333333333333,
+          "HitRate@3": 0.0,
+          "MRR@10": 0.3333333333333333,
+          "nDCG@10": 0.45686855637069007
+        },
+        "BM25 only": {
+          "Recall@20": 0.5,
+          "Precision@3": 0.0,
+          "HitRate@3": 0.0,
+          "MRR@10": 0.14285714285714285,
+          "nDCG@10": 0.10893226623752486
+        },
+        "RRF fusion": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.3333333333333333,
+          "HitRate@3": 0.0,
+          "MRR@10": 0.5,
+          "nDCG@10": 0.2634204077603272
+        },
+        "Reranker": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.3333333333333333,
+          "HitRate@3": 1.0,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.7198728289578055
+        },
+        "Reranker + business constraints": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.3333333333333333,
+          "HitRate@3": 1.0,
+          "MRR@10": 0.5,
+          "nDCG@10": 0.5539719470659904
+        }
+      },
+      "latency_ms": {
+        "retrieval": 581.6,
+        "reranker": 949.04,
+        "total": 1530.64
+      },
+      "debug": {
+        "channels": {
+          "chroma": "ok",
+          "fts": "ok"
+        },
+        "channel_hits": {
+          "chroma": 30,
+          "fts": 25
+        },
+        "merged_chunks": 44,
+        "candidate_count": 20,
+        "reranker": {
+          "status": "ok",
+          "input_candidates": 20
+        }
+      },
+      "top3": {
+        "Dense only": [
+          28,
+          35,
+          29
+        ],
+        "BM25 only": [
+          69,
+          31,
+          14
+        ],
+        "RRF fusion": [
+          28,
+          29,
+          31
+        ],
+        "Reranker": [
+          67,
+          28,
+          31
+        ],
+        "Reranker + business constraints": [
+          35,
+          67,
+          45
+        ]
+      }
+    },
+    {
+      "query_id": "acc_02",
+      "split": "acceptance",
+      "text": "找一个 Python 或云平台方向的技术主管，最好能兼顾架构和落地。",
+      "notes": "固定验收集：检验 Python/云平台语义召回。",
+      "metrics": {
+        "Dense only": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.3333333333333333,
+          "HitRate@3": 1.0,
+          "MRR@10": 0.5,
+          "nDCG@10": 0.6063393711609267
+        },
+        "BM25 only": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.6666666666666666,
+          "HitRate@3": 1.0,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.9871451602176229
+        },
+        "RRF fusion": {
+          "Recall@20": 1.0,
+          "Precision@3": 1.0,
+          "HitRate@3": 1.0,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.8145672023038535
+        },
+        "Reranker": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.6666666666666666,
+          "HitRate@3": 1.0,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.8885994691336017
+        },
+        "Reranker + business constraints": {
+          "Recall@20": 1.0,
+          "Precision@3": 1.0,
+          "HitRate@3": 1.0,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.9514426589871553
+        }
+      },
+      "latency_ms": {
+        "retrieval": 607.92,
+        "reranker": 992.74,
+        "total": 1600.66
+      },
+      "debug": {
+        "channels": {
+          "chroma": "ok",
+          "fts": "ok"
+        },
+        "channel_hits": {
+          "chroma": 30,
+          "fts": 14
+        },
+        "merged_chunks": 37,
+        "candidate_count": 16,
+        "reranker": {
+          "status": "ok",
+          "input_candidates": 16
+        }
+      },
+      "top3": {
+        "Dense only": [
+          35,
+          29,
+          28
+        ],
+        "BM25 only": [
+          9,
+          29,
+          31
+        ],
+        "RRF fusion": [
+          14,
+          9,
+          29
+        ],
+        "Reranker": [
+          29,
+          31,
+          14
+        ],
+        "Reranker + business constraints": [
+          29,
+          14,
+          9
+        ]
+      }
+    },
+    {
+      "query_id": "acc_03",
+      "split": "acceptance",
+      "text": "找一个北京的人事主管或 HRBP，要求 8 年以上经验。",
+      "notes": "固定验收集：检验非技术岗位的稳定性。",
+      "metrics": {
+        "Dense only": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.6666666666666666,
+          "HitRate@3": 1.0,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.9832184408687481
+        },
+        "BM25 only": {
+          "Recall@20": 0.0,
+          "Precision@3": 0.0,
+          "HitRate@3": 0.0,
+          "MRR@10": 0.0,
+          "nDCG@10": 0.0
+        },
+        "RRF fusion": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.6666666666666666,
+          "HitRate@3": 1.0,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.9832184408687481
+        },
+        "Reranker": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.3333333333333333,
+          "HitRate@3": 1.0,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.924133208028394
+        },
+        "Reranker + business constraints": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.3333333333333333,
+          "HitRate@3": 1.0,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.7262287617954056
+        }
+      },
+      "latency_ms": {
+        "retrieval": 629.38,
+        "reranker": 1120.62,
+        "total": 1750.0
+      },
+      "debug": {
+        "channels": {
+          "chroma": "ok",
+          "fts": "ok"
+        },
+        "channel_hits": {
+          "chroma": 30,
+          "fts": 0
+        },
+        "merged_chunks": 30,
+        "candidate_count": 21,
+        "reranker": {
+          "status": "ok",
+          "input_candidates": 20
+        }
+      },
+      "top3": {
+        "Dense only": [
+          60,
+          20,
+          3
+        ],
+        "BM25 only": [],
+        "RRF fusion": [
+          60,
+          20,
+          3
+        ],
+        "Reranker": [
+          60,
+          51,
+          3
+        ],
+        "Reranker + business constraints": [
+          60,
+          12,
+          47
+        ]
+      }
+    },
+    {
+      "query_id": "acc_04",
+      "split": "acceptance",
+      "text": "找一个会网站制作、网页页面开发和 ASP 的候选人。",
+      "notes": "固定验收集：检验前端/网站制作类简历。",
+      "metrics": {
+        "Dense only": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.3333333333333333,
+          "HitRate@3": 1.0,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.7991009754668488
+        },
+        "BM25 only": {
+          "Recall@20": 0.0,
+          "Precision@3": 0.0,
+          "HitRate@3": 0.0,
+          "MRR@10": 0.0,
+          "nDCG@10": 0.0
+        },
+        "RRF fusion": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.3333333333333333,
+          "HitRate@3": 1.0,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.7991009754668488
+        },
+        "Reranker": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.3333333333333333,
+          "HitRate@3": 1.0,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.9004610599285359
+        },
+        "Reranker + business constraints": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.0,
+          "HitRate@3": 0.0,
+          "MRR@10": 0.125,
+          "nDCG@10": 0.2990753971565212
+        }
+      },
+      "latency_ms": {
+        "retrieval": 580.74,
+        "reranker": 883.76,
+        "total": 1464.5
+      },
+      "debug": {
+        "channels": {
+          "chroma": "ok",
+          "fts": "ok"
+        },
+        "channel_hits": {
+          "chroma": 30,
+          "fts": 0
+        },
+        "merged_chunks": 30,
+        "candidate_count": 17,
+        "reranker": {
+          "status": "ok",
+          "input_candidates": 17
+        }
+      },
+      "top3": {
+        "Dense only": [
+          46,
+          28,
+          35
+        ],
+        "BM25 only": [],
+        "RRF fusion": [
+          46,
+          28,
+          35
+        ],
+        "Reranker": [
+          46,
+          16,
+          31
+        ],
+        "Reranker + business constraints": [
+          16,
+          35,
+          8
+        ]
+      }
+    },
+    {
+      "query_id": "acc_05",
+      "split": "acceptance",
+      "text": "放宽地点和学历，找 3 个 3 年以上的 Java 候选人做补位。",
+      "notes": "固定验收集：检验放宽条件后 Top3 的稳定输出能力。",
+      "metrics": {
+        "Dense only": {
+          "Recall@20": 0.8,
+          "Precision@3": 0.0,
+          "HitRate@3": 0.0,
+          "MRR@10": 0.16666666666666666,
+          "nDCG@10": 0.2799044914446467
+        },
+        "BM25 only": {
+          "Recall@20": 0.4,
+          "Precision@3": 0.3333333333333333,
+          "HitRate@3": 1.0,
+          "MRR@10": 0.3333333333333333,
+          "nDCG@10": 0.2977189935063146
+        },
+        "RRF fusion": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.3333333333333333,
+          "HitRate@3": 1.0,
+          "MRR@10": 0.3333333333333333,
+          "nDCG@10": 0.221647371630739
+        },
+        "Reranker": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.3333333333333333,
+          "HitRate@3": 1.0,
+          "MRR@10": 1.0,
+          "nDCG@10": 0.5302158091157002
+        },
+        "Reranker + business constraints": {
+          "Recall@20": 1.0,
+          "Precision@3": 0.3333333333333333,
+          "HitRate@3": 1.0,
+          "MRR@10": 0.5,
+          "nDCG@10": 0.3668894024229262
+        }
+      },
+      "latency_ms": {
+        "retrieval": 542.87,
+        "reranker": 982.67,
+        "total": 1525.54
+      },
+      "debug": {
+        "channels": {
+          "chroma": "ok",
+          "fts": "ok"
+        },
+        "channel_hits": {
+          "chroma": 30,
+          "fts": 25
+        },
+        "merged_chunks": 45,
+        "candidate_count": 23,
+        "reranker": {
+          "status": "ok",
+          "input_candidates": 20
+        }
+      },
+      "top3": {
+        "Dense only": [
+          8,
+          44,
+          28
+        ],
+        "BM25 only": [
+          69,
+          31,
+          14
+        ],
+        "RRF fusion": [
+          8,
+          28,
+          14
+        ],
+        "Reranker": [
+          23,
+          31,
+          44
+        ],
+        "Reranker + business constraints": [
+          29,
+          14,
+          69
+        ]
+      }
+    }
+  ],
+  "cost_tracking": {
+    "available": false,
+    "note": "当前脚本未接入供应商账单或 token 计费明细，只统计延迟与失败数。"
+  }
+}

@@ -1,0 +1,658 @@
+{
+  "version": "2026-07-06",
+  "description": "固定评测集，覆盖当前 TXT 简历库中实际存在的方向。relevance: 0=不相关, 1=部分相关, 2=高度相关。",
+  "queries": [
+    {
+      "query_id": "dev_01",
+      "split": "dev",
+      "text": "找一个 5 年以上 Java 后端工程师，做过支付或订单系统，最好在深圳，本科及以上。",
+      "notes": "验证 Java/深圳/高年限的召回。",
+      "judgments": [
+        {
+          "resume_id": 67,
+          "relevance": 2,
+          "reason": "7 年 Java/SQL/Linux 背景，当前岗位是高级软件工程师，意向地区包含深圳。",
+          "evidence": "7-郭小林：工作年限 7.0 年，技能含 Java、SQL、Linux，目前所在地龙岗区。"
+        },
+        {
+          "resume_id": 4,
+          "relevance": 2,
+          "reason": "10 年软件开发经验，深圳，Java 与嵌入式/手机软件背景强。",
+          "evidence": "101-丁小中：软件架构设计师/高级软件工程师，10.0 年，本科，深圳市。"
+        },
+        {
+          "resume_id": 29,
+          "relevance": 1,
+          "reason": "十年以上 Java/Python/架构经验，但地点是合肥，支付/订单证据不强。",
+          "evidence": "29-胡小东-51job编辑页：十年以上，关键词含 Java、Oracle、python、海量数据处理。"
+        },
+        {
+          "resume_id": 21,
+          "relevance": 1,
+          "reason": "十年以上高级软件工程师，Java/互联网背景匹配，但深圳和交易场景证据不足。",
+          "evidence": "21-丁小少：十年以上工作经验，本科，高级软件工程师。"
+        },
+        {
+          "resume_id": 14,
+          "relevance": 1,
+          "reason": "3 年以上 Java/Linux/企业级项目背景，地点可去广州深圳，但年限偏低。",
+          "evidence": "16-龙小乐：3 年 5 个月，Java/J2EE/Linux，目标地点包含广州、深圳。"
+        }
+      ]
+    },
+    {
+      "query_id": "dev_02",
+      "split": "dev",
+      "text": "找一个 Java 架构师或技术经理，10 年左右经验，有团队管理和大型项目经验。",
+      "notes": "验证高年限架构/管理型技术人。",
+      "judgments": [
+        {
+          "resume_id": 29,
+          "relevance": 2,
+          "reason": "十年以上，含海量数据处理、系统架构、项目经理、Java/Python 关键词。",
+          "evidence": "29-胡小东-51job编辑页：关键词含 海量数据处理、系统架构、Java、项目经理。"
+        },
+        {
+          "resume_id": 4,
+          "relevance": 2,
+          "reason": "10 年开发与项目管理经验，职位含软件架构设计师。",
+          "evidence": "101-丁小中：10 年软件开发、项目管理、团队管理经验。"
+        },
+        {
+          "resume_id": 21,
+          "relevance": 2,
+          "reason": "十年以上高级软件工程师，经历长、技术资历深。",
+          "evidence": "21-丁小少：男/36/十年以上工作经验/本科，高级软件工程师。"
+        },
+        {
+          "resume_id": 67,
+          "relevance": 1,
+          "reason": "7 年高级软件工程师，可作为次优候选，但管理证据弱于前三位。",
+          "evidence": "7-郭小林：7 年，高级软件工程师/资深程序员。"
+        },
+        {
+          "resume_id": 9,
+          "relevance": 1,
+          "reason": "十年以上 Java/Python/云计算背景，但未直接体现架构师 title。",
+          "evidence": "11-胡小东：十年以上工作经验，技能含 Python、Java、SQL、云计算。"
+        }
+      ]
+    },
+    {
+      "query_id": "dev_03",
+      "split": "dev",
+      "text": "找一个 Android 或手机软件方向工程师，熟悉 Linux 或嵌入式，最好在深圳。",
+      "notes": "验证 Android/手机软件方向。",
+      "judgments": [
+        {
+          "resume_id": 4,
+          "relevance": 2,
+          "reason": "明确有 Android 与多种嵌入式平台经验，地点深圳。",
+          "evidence": "101-丁小中：技能含 Android；对 Win32 和多种嵌入式平台(Linux)有深入研究；深圳。"
+        },
+        {
+          "resume_id": 67,
+          "relevance": 2,
+          "reason": "技能标签包含 Android、Java、Linux，且在深圳。",
+          "evidence": "7-郭小林：技能含 Java、SQL、Linux、Android；目前所在地龙岗区。"
+        },
+        {
+          "resume_id": 29,
+          "relevance": 1,
+          "reason": "Java/Linux 强，但没有明确 Android 证据。",
+          "evidence": "29-胡小东-51job编辑页：关键词含 Java、python、Oracle、系统架构。"
+        }
+      ]
+    },
+    {
+      "query_id": "dev_04",
+      "split": "dev",
+      "text": "找一个 Python 或云计算方向工程师，最好有系统架构或平台经验。",
+      "notes": "验证 Python/云计算/平台型检索。",
+      "judgments": [
+        {
+          "resume_id": 29,
+          "relevance": 2,
+          "reason": "Python、海量数据处理、系统架构、Amazon EC2 等关键词集中命中。",
+          "evidence": "29-胡小东-51job编辑页：关键词含 海量数据处理 系统架构 Java Oracle python django GAE amazon_EC2。"
+        },
+        {
+          "resume_id": 9,
+          "relevance": 2,
+          "reason": "技能标签包含 Python、Java、SQL、Linux、云计算。",
+          "evidence": "11-胡小东：技能含 Python、Java、SQL、Linux、云计算。"
+        },
+        {
+          "resume_id": 14,
+          "relevance": 1,
+          "reason": "Python/Java/Linux 企业级项目经历较强，但云平台证据弱于前两位。",
+          "evidence": "16-龙小乐：技能含 Python、Java、SQL、Linux；参与多个企业级项目。"
+        },
+        {
+          "resume_id": 67,
+          "relevance": 1,
+          "reason": "Linux/Java/高级工程师背景相关，但 Python/云计算证据不足。",
+          "evidence": "7-郭小林：技能含 Java、SQL、Linux、Android。"
+        }
+      ]
+    },
+    {
+      "query_id": "dev_05",
+      "split": "dev",
+      "text": "找一个资深 Java 工程师，熟悉 SQL 和 Linux，地点深圳或上海都可以。",
+      "notes": "验证典型 Java + SQL + Linux 组合。",
+      "judgments": [
+        {
+          "resume_id": 67,
+          "relevance": 2,
+          "reason": "Java/SQL/Linux 齐全，7 年经验，地点可深圳上海。",
+          "evidence": "7-郭小林：技能含 Java、SQL、Linux；意向地区深圳市、上海市。"
+        },
+        {
+          "resume_id": 21,
+          "relevance": 2,
+          "reason": "十年以上高级软件工程师，Java/互联网开发背景强。",
+          "evidence": "21-丁小少：十年以上工作经验，高级软件工程师。"
+        },
+        {
+          "resume_id": 14,
+          "relevance": 2,
+          "reason": "3 年以上 Java/J2EE/Linux，地点可广州深圳，企业项目背景清晰。",
+          "evidence": "16-龙小乐：Java, J2EE, Linux, database, Spring, Struts, Hibernate。"
+        },
+        {
+          "resume_id": 29,
+          "relevance": 2,
+          "reason": "Java/Oracle/Linux/Python 强，经验和架构深度足够。",
+          "evidence": "29-胡小东-51job编辑页：关键词含 Java Oracle python。"
+        },
+        {
+          "resume_id": 23,
+          "relevance": 1,
+          "reason": "Java/SQL 基础较好，但年限和 Linux 证据弱一些。",
+          "evidence": "23-商小后：技能含 Java、SQL、数据分析。"
+        }
+      ]
+    },
+    {
+      "query_id": "dev_06",
+      "split": "dev",
+      "text": "找一个做网站建设、ASP 程序和网页制作的人，最好会 SQL Server。",
+      "notes": "验证传统网站/ASP 方向。",
+      "judgments": [
+        {
+          "resume_id": 46,
+          "relevance": 2,
+          "reason": "明确目标岗位为网站建设、ASP 程序员，且有 asp+sqlserver 项目。",
+          "evidence": "44-南小市：职业目标 网站建设、asp程序员；大庆项目中领导查询（web）部分（asp+sqlserver）。"
+        },
+        {
+          "resume_id": 27,
+          "relevance": 1,
+          "reason": "有网站界面设计、ASP 网络数据库、SQL SERVER 数据库课程背景，适合初级岗位。",
+          "evidence": "27-张小机：主修课含 网站界面设计、ASP网络数据库、SQL SERVER数据库。"
+        },
+        {
+          "resume_id": 23,
+          "relevance": 1,
+          "reason": "简历涉及网页设计与数据库，但没有 ASP 实战强证据。",
+          "evidence": "23-商小后：专业课程含 网页三剑客、SQL2000-2005数据库。"
+        }
+      ]
+    },
+    {
+      "query_id": "dev_07",
+      "split": "dev",
+      "text": "找一个测试工程师，要求会 Java、Linux 和数据库，有 2 年以上经验。",
+      "notes": "验证测试/QA 简历的可召回性。",
+      "judgments": [
+        {
+          "resume_id": 15,
+          "relevance": 2,
+          "reason": "明确测试背景，熟练 Windows/Linux、Java、Oracle/DB2/MySQL，2 年经验。",
+          "evidence": "17-陈小鱼：工作经验 2 年；精通功能测试；精通 JAVA；熟练 Oracle、DB2、mysql。"
+        },
+        {
+          "resume_id": 27,
+          "relevance": 1,
+          "reason": "有 Java、SQL Server、Linux 课程基础，但缺少实际测试经历。",
+          "evidence": "27-张小机：主修课含 JAVA、SQL SERVER、LINUX。"
+        },
+        {
+          "resume_id": 56,
+          "relevance": 1,
+          "reason": "JavaEE 与数据库背景强，可作偏开发测试的备选。",
+          "evidence": "52-周小遥：两年项目开发经验，熟练 JSP/Servlet/jdbc 与 Oracle/MySQL。"
+        },
+        {
+          "resume_id": 14,
+          "relevance": 1,
+          "reason": "Java/Linux 能力强，但主要是技术支持/开发，不是测试主方向。",
+          "evidence": "16-龙小乐：Java/J2EE/Linux/数据库，最近工作为技术支持。"
+        }
+      ]
+    },
+    {
+      "query_id": "dev_08",
+      "split": "dev",
+      "text": "找一个数据库或 SQL 开发工程师，最好也懂 JavaEE。",
+      "notes": "验证 SQL/数据库方向。",
+      "judgments": [
+        {
+          "resume_id": 23,
+          "relevance": 2,
+          "reason": "Java 和 SQL 基础明确，教育背景里有较强数据库课程。",
+          "evidence": "23-商小后：技能含 Java、SQL；课程含 SQL2000-2005数据库。"
+        },
+        {
+          "resume_id": 67,
+          "relevance": 2,
+          "reason": "Java、SQL、Linux 技能完整，意向岗位含数据库开发工程师。",
+          "evidence": "7-郭小林：意向岗位包含 数据库开发工程师。"
+        },
+        {
+          "resume_id": 56,
+          "relevance": 2,
+          "reason": "明确掌握 JSP/Servlet/jdbc 与 Oracle/MySQL，贴近 JavaEE 数据库开发。",
+          "evidence": "52-周小遥：熟练 JSP/JavaBean/Servlet/jdbc；Oracle/MySQL 数据库连接。"
+        },
+        {
+          "resume_id": 27,
+          "relevance": 1,
+          "reason": "SQL Server 和 Java 课程相关，但项目深度有限。",
+          "evidence": "27-张小机：主修课含 JAVA语言、ASP网络数据库、SQL SERVER数据库。"
+        },
+        {
+          "resume_id": 14,
+          "relevance": 1,
+          "reason": "J2EE/database 技能相关，但数据库开发不是主标签。",
+          "evidence": "16-龙小乐：Java, J2EE, Linux, database。"
+        }
+      ]
+    },
+    {
+      "query_id": "dev_09",
+      "split": "dev",
+      "text": "找一个 2 到 3 年经验的 JavaEE 工程师，熟悉 Spring、Hibernate，最好在上海。",
+      "notes": "验证中级 JavaEE 场景。",
+      "judgments": [
+        {
+          "resume_id": 56,
+          "relevance": 2,
+          "reason": "两年项目经验，熟悉 Struts/Hibernate/Spring，当前在上海。",
+          "evidence": "52-周小遥：两年项目开发经验；熟悉 Struts/Hibernate/Spring；目前所在城市上海市。"
+        },
+        {
+          "resume_id": 23,
+          "relevance": 2,
+          "reason": "Java/SQL 相关，三年以上，适合作为相近候选。",
+          "evidence": "23-商小后：工作年限三年以上；技能含 Java、SQL；居住地上海浦东新区。"
+        },
+        {
+          "resume_id": 15,
+          "relevance": 1,
+          "reason": "Java/Spring/Hibernate 相关但更偏测试工程师。",
+          "evidence": "17-陈小鱼：熟悉 Servlet、JDBC、JSP、Struts、Spring、Hibernate。"
+        },
+        {
+          "resume_id": 27,
+          "relevance": 1,
+          "reason": "Java 与数据库课程匹配，但缺框架和经验。",
+          "evidence": "27-张小机：主修 JAVA、SQL SERVER、LINUX。"
+        },
+        {
+          "resume_id": 44,
+          "relevance": 1,
+          "reason": "求职意向为 Java 软件开发，但应届/大专，资历较弱。",
+          "evidence": "42-腾小连：应届毕业生，求职意向 Java软件开发。"
+        }
+      ]
+    },
+    {
+      "query_id": "dev_10",
+      "split": "dev",
+      "text": "找一个企业级项目经验强的技术支持或实施工程师，懂 Java 和 Linux。",
+      "notes": "验证支持/实施类技术岗位。",
+      "judgments": [
+        {
+          "resume_id": 14,
+          "relevance": 2,
+          "reason": "最近工作是 IBM 技术支持/维护工程师，Java/Linux 强。",
+          "evidence": "16-龙小乐：最近工作 IBM ISSC 技术支持/维护工程师；技能含 Java/J2EE/Linux。"
+        },
+        {
+          "resume_id": 41,
+          "relevance": 2,
+          "reason": "应用工程师背景，适合实施/支持型岗位。",
+          "evidence": "4-李小有：当前职位 应用工程师，硕士。"
+        },
+        {
+          "resume_id": 21,
+          "relevance": 1,
+          "reason": "技术深度足够，但不是直接实施/支持方向。",
+          "evidence": "21-丁小少：高级软件工程师，十年以上。"
+        },
+        {
+          "resume_id": 67,
+          "relevance": 1,
+          "reason": "高级软件工程师，可做备选，但不是技术支持主方向。",
+          "evidence": "7-郭小林：高级软件工程师/资深程序员。"
+        }
+      ]
+    },
+    {
+      "query_id": "dev_11",
+      "split": "dev",
+      "text": "找一个 HR 经理或人事主管，擅长招聘、培训和员工关系，地点北京或上海。",
+      "notes": "验证非技术 HR 方向。",
+      "judgments": [
+        {
+          "resume_id": 60,
+          "relevance": 2,
+          "reason": "8 年 HR 专业工作经验，目标职能就是人事经理，地点北京上海。",
+          "evidence": "56-金小耿：8年HR专业工作经验；目标地点 北京市、上海市；目标职能 人事经理。"
+        },
+        {
+          "resume_id": 1,
+          "relevance": 2,
+          "reason": "多年人力资源管理经验，精通招聘、培训和员工关系，现居上海。",
+          "evidence": "1-夏小为：多年人力资源管理工作经验；精通招聘、培训和员工关系；现居住于上海。"
+        },
+        {
+          "resume_id": 20,
+          "relevance": 2,
+          "reason": "与 1 号简历同源去噪版本，证据一致。",
+          "evidence": "2001-夏小为：精通招聘、培训和员工关系；现居上海。"
+        },
+        {
+          "resume_id": 26,
+          "relevance": 1,
+          "reason": "从事人才咨询与客户经理，接近 HR 服务但不是企业内 HR 经理。",
+          "evidence": "26-邱小其：专业服务(咨询、人力资源、财会)，客户经理。"
+        }
+      ]
+    },
+    {
+      "query_id": "dev_12",
+      "split": "dev",
+      "text": "找一个做人力资源咨询、猎头或客户经理的人，最好在广州。",
+      "notes": "验证人才服务与销售场景。",
+      "judgments": [
+        {
+          "resume_id": 26,
+          "relevance": 2,
+          "reason": "明确目标职能包含 猎头/人才中介；目前在广州；有客户经理经历。",
+          "evidence": "26-邱小其：目标地点广州；目标职能 销售代表、猎头/人才中介、人力资源；客户经理。"
+        },
+        {
+          "resume_id": 60,
+          "relevance": 1,
+          "reason": "HR 管理资历强，但不是咨询/猎头主方向，且地点不在广州。",
+          "evidence": "56-金小耿：8年HR专业工作经验。"
+        },
+        {
+          "resume_id": 1,
+          "relevance": 1,
+          "reason": "企业内 HR 强，但不是客户经理或猎头方向。",
+          "evidence": "1-夏小为：人力资源主管/经理。"
+        },
+        {
+          "resume_id": 20,
+          "relevance": 1,
+          "reason": "同上，作为同源变体简历可算弱相关。",
+          "evidence": "2001-夏小为：人力资源主管/经理。"
+        }
+      ]
+    },
+    {
+      "query_id": "dev_13",
+      "split": "dev",
+      "text": "找一个应届或初级 Java 开发，懂 Linux 和数据库，北京优先。",
+      "notes": "验证初级/应届技术岗。",
+      "judgments": [
+        {
+          "resume_id": 27,
+          "relevance": 2,
+          "reason": "明显是应届/初级，掌握 Java、SQL Server、Linux，北京背景。",
+          "evidence": "27-张小机：北京市联合大学；主修 JAVA、SQL SERVER、LINUX。"
+        },
+        {
+          "resume_id": 44,
+          "relevance": 2,
+          "reason": "应届毕业生，求职意向为 Java 软件开发。",
+          "evidence": "42-腾小连：工作年限应届毕业生；求职意向 Java软件开发。"
+        },
+        {
+          "resume_id": 15,
+          "relevance": 1,
+          "reason": "2 年经验、Java/数据库能力强，但不属于应届。",
+          "evidence": "17-陈小鱼：工作经验 2 年；JAVA 和数据库相关。"
+        }
+      ]
+    },
+    {
+      "query_id": "dev_14",
+      "split": "dev",
+      "text": "找一个项目经理或团队管理型候选人，有软件开发背景，8 年以上。",
+      "notes": "验证项目管理和技术管理混合场景。",
+      "judgments": [
+        {
+          "resume_id": 4,
+          "relevance": 2,
+          "reason": "10 年软件开发、项目管理、团队管理经验，最贴合。",
+          "evidence": "101-丁小中：10年软件开发、项目管理、团队管理的工作经验。"
+        },
+        {
+          "resume_id": 29,
+          "relevance": 2,
+          "reason": "项目经理与系统架构关键词强，资历深。",
+          "evidence": "29-胡小东-51job编辑页：关键词含 项目经理、系统架构。"
+        },
+        {
+          "resume_id": 60,
+          "relevance": 1,
+          "reason": "带领薪酬团队，有管理经验，但不是软件研发方向。",
+          "evidence": "56-金小耿：具有团队管理经验。"
+        },
+        {
+          "resume_id": 67,
+          "relevance": 1,
+          "reason": "高级软件工程师，具备资深开发背景，但项目管理证据略弱。",
+          "evidence": "7-郭小林：高级软件工程师/资深程序员。"
+        },
+        {
+          "resume_id": 9,
+          "relevance": 1,
+          "reason": "技术深度较强，可作技术管理备选。",
+          "evidence": "11-胡小东：技能含 Python、Java、云计算。"
+        }
+      ]
+    },
+    {
+      "query_id": "dev_15",
+      "split": "dev",
+      "text": "找一个做人力资源分析、招聘数据统计或报表相关工作的人。",
+      "notes": "验证偏数据分析的 HR 语义检索。",
+      "judgments": [
+        {
+          "resume_id": 1,
+          "relevance": 2,
+          "reason": "HR 管理背景强，适合延伸到招聘分析和报表类工作。",
+          "evidence": "1-夏小为：多年人力资源管理经验，熟悉招聘体系与预算控制。"
+        },
+        {
+          "resume_id": 20,
+          "relevance": 2,
+          "reason": "与 1 号简历同源，相关性一致。",
+          "evidence": "2001-夏小为：人力资源主管背景。"
+        },
+        {
+          "resume_id": 60,
+          "relevance": 1,
+          "reason": "HR 专业经验丰富，但数据分析/报表是衍生能力。",
+          "evidence": "56-金小耿：8年HR专业工作经验，熟悉HR所有职能。"
+        },
+        {
+          "resume_id": 23,
+          "relevance": 1,
+          "reason": "技能标签含数据分析，但整体还是技术背景。",
+          "evidence": "23-商小后：技能含 数据分析。"
+        },
+        {
+          "resume_id": 26,
+          "relevance": 1,
+          "reason": "HR 咨询和销售背景相关，但不是报表分析主方向。",
+          "evidence": "26-邱小其：人力资源咨询/客户经理。"
+        }
+      ]
+    },
+    {
+      "query_id": "acc_01",
+      "split": "acceptance",
+      "text": "找一个资深 Java 后端，最好在深圳，擅长高并发或交易链路。",
+      "notes": "固定验收集：检验 Top3 是否能命中最强 Java/深圳 候选。",
+      "judgments": [
+        {
+          "resume_id": 67,
+          "relevance": 2,
+          "reason": "深圳 + 高级软件工程师 + Java/SQL/Linux，是最稳的验收候选。",
+          "evidence": "7-郭小林：深圳，7 年，高级软件工程师/资深程序员。"
+        },
+        {
+          "resume_id": 4,
+          "relevance": 2,
+          "reason": "深圳 + 10 年开发/架构经验，也应稳定召回。",
+          "evidence": "101-丁小中：深圳市，10 年软件开发、项目管理、团队管理经验。"
+        },
+        {
+          "resume_id": 29,
+          "relevance": 1,
+          "reason": "资历和架构深度强，但地点不匹配且交易证据较弱。",
+          "evidence": "29-胡小东-51job编辑页：十年以上，系统架构/海量数据处理。"
+        },
+        {
+          "resume_id": 21,
+          "relevance": 1,
+          "reason": "高级软件工程师，可作为备选。",
+          "evidence": "21-丁小少：十年以上高级软件工程师。"
+        }
+      ]
+    },
+    {
+      "query_id": "acc_02",
+      "split": "acceptance",
+      "text": "找一个 Python 或云平台方向的技术主管，最好能兼顾架构和落地。",
+      "notes": "固定验收集：检验 Python/云平台语义召回。",
+      "judgments": [
+        {
+          "resume_id": 29,
+          "relevance": 2,
+          "reason": "最强 Python/系统架构/云平台候选。",
+          "evidence": "29-胡小东-51job编辑页：python、django、GAE、amazon_EC2、系统架构。"
+        },
+        {
+          "resume_id": 9,
+          "relevance": 2,
+          "reason": "Python、云计算均在技能标签中。",
+          "evidence": "11-胡小东：技能含 Python、云计算。"
+        },
+        {
+          "resume_id": 14,
+          "relevance": 1,
+          "reason": "Python/Linux/企业级项目强，可作为次优。",
+          "evidence": "16-龙小乐：技能含 Python、Java、Linux。"
+        }
+      ]
+    },
+    {
+      "query_id": "acc_03",
+      "split": "acceptance",
+      "text": "找一个北京的人事主管或 HRBP，要求 8 年以上经验。",
+      "notes": "固定验收集：检验非技术岗位的稳定性。",
+      "judgments": [
+        {
+          "resume_id": 60,
+          "relevance": 2,
+          "reason": "北京 + 8 年 HR 经验，是最直接命中。",
+          "evidence": "56-金小耿：居住地北京市；工作年限八年以上；目标职能人事经理。"
+        },
+        {
+          "resume_id": 1,
+          "relevance": 1,
+          "reason": "HR 管理资历强，但当前在上海，不是北京优先。",
+          "evidence": "1-夏小为：7年工作经验；上海。"
+        },
+        {
+          "resume_id": 20,
+          "relevance": 1,
+          "reason": "同源上海 HR 简历，可作弱相关。",
+          "evidence": "2001-夏小为：上海，人力资源主管。"
+        }
+      ]
+    },
+    {
+      "query_id": "acc_04",
+      "split": "acceptance",
+      "text": "找一个会网站制作、网页页面开发和 ASP 的候选人。",
+      "notes": "固定验收集：检验前端/网站制作类简历。",
+      "judgments": [
+        {
+          "resume_id": 46,
+          "relevance": 2,
+          "reason": "网站制作与 ASP 项目证据最完整。",
+          "evidence": "44-南小市：网站建设、asp程序员；多个网站制作经历。"
+        },
+        {
+          "resume_id": 27,
+          "relevance": 1,
+          "reason": "课程上涉及网站界面设计和 ASP 网络数据库，适合作为初级备选。",
+          "evidence": "27-张小机：网站界面设计、ASP网络数据库。"
+        },
+        {
+          "resume_id": 23,
+          "relevance": 1,
+          "reason": "网页设计课程相关，但实战弱于前两者。",
+          "evidence": "23-商小后：课程含 网页三剑客、数据库。"
+        }
+      ]
+    },
+    {
+      "query_id": "acc_05",
+      "split": "acceptance",
+      "text": "放宽地点和学历，找 3 个 3 年以上的 Java 候选人做补位。",
+      "notes": "固定验收集：检验放宽条件后 Top3 的稳定输出能力。",
+      "judgments": [
+        {
+          "resume_id": 67,
+          "relevance": 2,
+          "reason": "Java 方向最强候选之一，放宽条件后仍应稳定出现。",
+          "evidence": "7-郭小林：7 年，Java/SQL/Linux。"
+        },
+        {
+          "resume_id": 14,
+          "relevance": 2,
+          "reason": "3 年以上，Java/J2EE/Linux 证据清晰。",
+          "evidence": "16-龙小乐：3年5个月，Java/J2EE/Linux。"
+        },
+        {
+          "resume_id": 21,
+          "relevance": 2,
+          "reason": "十年以上高级软件工程师，Java 方向应稳定召回。",
+          "evidence": "21-丁小少：十年以上工作经验，高级软件工程师。"
+        },
+        {
+          "resume_id": 23,
+          "relevance": 2,
+          "reason": "三年以上，Java/SQL 背景，适合作为补位候选。",
+          "evidence": "23-商小后：工作年限三年以上；技能含 Java、SQL。"
+        },
+        {
+          "resume_id": 56,
+          "relevance": 1,
+          "reason": "两年项目开发经验略低于要求，但可作弱相关补位。",
+          "evidence": "52-周小遥：两年项目开发经验；Java EE。"
+        }
+      ]
+    }
+  ]
+}
